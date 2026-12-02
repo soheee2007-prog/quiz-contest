@@ -33,7 +33,7 @@
 
 1. 시작할 때 PRD, DESIGN의 해당 절을 클로드에게 다시 알린다(공고 3.3-5 가.의 "알린 곳").
 2. 만들고 나서 "직접 확인"을 **직접 실행**한다. 클로드의 "확인했다", "막았다" 보고만 믿지 않는다.
-3. 리뷰어 서브에이전트(`.claude/agents/reviewer.md`)에게 그 단계의 점검 내용을 맡긴다. 지적은 직접 실행해 맞는지 확인한 뒤 받아들일지 정한다(공고 3.3-5 주의).
+3. 리뷰어 서브에이전트(`.claude/agents/security-reviewer.md`)에게 그 단계의 점검 내용을 맡긴다. 시험 실행은 `test-runner` 서브에이전트나 `/attack` 명령어로 할 수 있다. 지적은 직접 실행해 맞는지 확인한 뒤 받아들일지 정한다(공고 3.3-5 주의).
 4. 완료 기준을 모두 채우면 커밋한다. 커밋과 푸시는 사용자(김소희)가 한다.
 
 ### 0.3 클로드의 결과가 실제와 다를 때(증거 절차, 공고 1.2, 3.3-5)
@@ -64,17 +64,21 @@
 
 - 만들 파일
   - `CLAUDE.md`(프로젝트 지침: 공고 규칙 우선, 코드 생성 전 PRD, DESIGN 확인, 비밀값 금지, 한국어 규칙)
-  - `.claude/agents/reviewer.md`(리뷰어 서브에이전트: 규칙 위반, 허점, 비밀값, 표지 점검)
-  - `.claude/skills/rule-check/SKILL.md`(스킬: 규칙 ID 하나를 받아 RLS, DB, 서버, 화면 4층에서 막히는지 점검하는 절차)
-  - `.claude/commands/testid-check.md`(커스텀 명령어: 화면별 표지 점검 절차와 공고 2.6.11 코드 실행)
+  - `.gitignore`(`node_modules`, `.next`, `.env*`(`.env.example` 제외), `.vercel`, 세션 내보내기 zip)
+  - `.claude/agents/security-reviewer.md`(리뷰어 서브에이전트: 코드, SQL, RLS를 읽고 규칙 위반과 허점을 공격 요청 예시와 함께 지적, 고치지 않음)
+  - `.claude/agents/test-runner.md`(시험 서브에이전트: TEST-PLAN 항목을 Playwright MCP, Supabase MCP로 실행하고 결과 원문 보고)
+  - `.claude/skills/testid-check/SKILL.md`(스킬: 화면별 표지 점검 절차와 공고 2.6.11 코드 실행)
+  - `.claude/skills/evidence/SKILL.md`(스킬: 보고서 증거 가, 나, 다를 남기는 절차)
+  - `.claude/commands/attack.md`(커스텀 명령어: 지정한 규칙을 화면을 거치지 않고 직접 요청으로 어겨 보는 시험)
   - `docs/evidence.md`(0.3절 사례를 쌓는 목록, 처음엔 빈 표)
 - 완료 기준
-  - 위 파일이 있고, 클로드가 `/testid-check`와 리뷰어 에이전트를 인식한다.
+  - 위 파일이 있고, 클로드가 `/attack` 명령어, `testid-check`와 `evidence` 스킬, `security-reviewer`와 `test-runner` 에이전트를 인식한다.
   - 서브에이전트와 스킬에 각각 무엇을 맡기는지 `CLAUDE.md`에 한 줄씩 적혀 있다(공고 3.3-3).
 - 직접 확인
-  - 새 세션에서 `/testid-check`를 입력해 명령어가 뜨는지 본다.
-  - 리뷰어 에이전트를 한 번 불러 응답이 오는지 본다.
-- 리뷰어 점검: 해당 없음(리뷰어 자신을 만드는 단계). 대신 사용자가 `reviewer.md`의 점검 목록이 PRD 4장 규칙을 빠짐없이 가리키는지 읽어 본다.
+  - 새 세션에서 `/attack`을 입력해 명령어가 뜨는지 본다.
+  - `security-reviewer`와 `test-runner` 에이전트를 한 번씩 불러 응답이 오는지 본다.
+  - `git check-ignore`로 `.env.local`은 무시되고 `.env.example`은 추적되는지 본다.
+- 리뷰어 점검: 해당 없음(리뷰어 자신을 만드는 단계). 대신 사용자가 `security-reviewer.md`의 점검 관점이 PRD 4장 규칙을 빠짐없이 가리키는지 읽어 본다.
 
 ### 단계 1. Next.js 뼈대, Vercel 배포, 꼬리말
 
@@ -354,7 +358,8 @@
 
 - 할 일
   - `docs/TEST-PLAN.md`의 시험을 배포 앱에서 모두 실행한다.
-  - 화면마다 공고 2.6.11 표지 점검 코드를 실행한다(`/testid-check`).
+  - 화면마다 공고 2.6.11 표지 점검 코드를 실행한다(`testid-check` 스킬).
+  - 3장 허점 공격 시험을 `/attack` 명령어로 실행한다.
   - 규칙을 어기는 요청을 스스로 생각해 시험한다(공고 1.2). 찾은 허점은 0.3절 절차로 기록하고 고친다.
 - 완료 기준: TEST-PLAN의 모든 항목 통과, 실패 항목은 원인과 함께 보고서의 "해결하지 못한 문제"에 적음.
 - 리뷰어 점검: 저장소 전체를 대상으로 PRD 4장 규칙 ID마다 막는 곳이 실제 코드와 DB에 있는지(DESIGN 5장 대응표 기준).
