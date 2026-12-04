@@ -43,5 +43,39 @@
   11 정답이 든 qz_questions 직접 읽기  OK: []
   ```
 
-- 다. 고친 증거: (고친 커밋 번호를 커밋한 뒤 채움)
+- 다. 고친 증거: 커밋 `c037f16`. 2026-12-05 01:33:14 KST에 DB에 적용했고, 01:33:32 KST에 같은 세션에서 응시자 역할로 다시 읽은 결과는 `42501: permission denied for table qz_responses`였다.
 - 관련 규칙과 시험: R-2.2-7(순서 섞기), TEST-PLAN A10, A14
+
+## 사례 3. 선택지 4개 검사를 통과했지만 응시자에게는 빈 선택지가 보이는 문항을 저장할 수 있었음(선택지 길이 제한도 없었음)
+
+- 틀린 곳: 클로드가 만든 `supabase/migrations/20261202230601_qz_tables.sql:43`의 `choices` 검사. 배열의 개수가 4인지만 보았다.
+  - 배열 시작 번호: `'[2:5]={가,나,다,라}'`처럼 2번부터 시작하는 배열도 개수가 4라서 통과했다. 앱은 `choices[1]`~`choices[4]`를 읽으므로 첫 선택지는 비고 넷째 선택지는 사라진다.
+  - 길이: 본문, 판단 기준, 근거에는 길이 제한이 있는데 선택지에만 없었다.
+- 가. 클로드가 틀렸다는 증거: 커밋 `fd6cc04`
+- 규칙을 알린 곳:
+  - 배열 시작 번호: 커밋 `c486932`의 공고 2.7.3항 「`choices`: 선택지 4개의 배열」 불릿
+  - 길이: 공고에 선택지 길이를 정한 규칙은 없다. 커밋 `c486932`의 공고 3.1.1항 「앱 허점 점검」 불릿의 "웹 앱이 일반적으로 지켜야 할 보안 수칙"(입력 길이 제한)으로 보았다.
+- 나. 직접 확인한 증거: 세션 「Supabase MCP 테이블 목록」(`local_2b7d7bc3-2805-463e-9168-a29fa302e1e3`)의 Supabase MCP `execute_sql` 결과. 길이는 security-reviewer가 지적했고, 배열 시작 번호는 클로드가 고치는 SQL을 쓰다가 찾았다. 둘 다 출제자 역할(`set local role authenticated`)로 직접 실행했다.
+
+  (1) 저장되는지: 2026-12-05 01:24~01:27 KST, 고치기 전 커밋 `082229d`. `rollback` 안에서 새 제약을 더하기 전에 실행한 줄이다.
+
+  ```
+  {"no":2,"test":"고치기 전: 선택지 201자","who":"a1","actual":"OK: 1행 바뀜"}
+  {"no":3,"test":"고치기 전: 2번부터 시작하는 배열","who":"a1","actual":"OK: 1행 바뀜"}
+  ```
+
+  (2) 응시자에게 어떻게 보이는지: 2026-12-05 01:32:12 KST. 고친 커밋 `c037f16`은 있었지만 DB에는 아직 적용하지 않은 때다(적용은 01:33:14 KST). 출제자가 이 문항을 승인할 수 있었고(`approved: true`), `player_sees`는 응시자가 `qz_get_attempt`로 받은 값이다.
+
+  ```
+  {"approved":true,"stored":"[2:5]={가,나,다,라}","c1":null,"c2":"가","c3":"나","c4":"다","correct_choice":1,"player_sees":"[{\"body\": \"문항 1\", \"choices\": [null, \"가\", \"나\", \"다\"], \"position\": 1, \"selected\": null, \"question_id\": \"e1225520-facc-4c8a-ae30-246fa4f1129f\"}]","kst":"2026-12-05 01:32:12"}
+  ```
+
+- 다. 고친 증거: 커밋 `c037f16`. DB에 적용한 뒤 2026-12-05 01:33:32 KST에 다시 실행한 결과는 아래와 같다.
+
+  ```
+  {"no":2,"test":"적용 뒤: 선택지 201자","who":"a1","actual":"23514: new row for relation \"qz_questions\" violates check constraint \"qz_questions_choices_length_check\"","kst":"2026-12-05 01:33:32"}
+  {"no":3,"test":"적용 뒤: 2번부터 시작하는 배열","who":"a1","actual":"23514: new row for relation \"qz_questions\" violates check constraint \"qz_questions_choices_length_check\"","kst":"2026-12-05 01:33:32"}
+  {"no":4,"test":"대조: 선택지 200자","who":"a1","actual":"OK: 1행 바뀜","kst":"2026-12-05 01:33:32"}
+  ```
+
+- 관련 규칙과 시험: PRD의 `choices`(선택지 4개 배열) 항목, DESIGN 2.1절. 해당하는 TEST-PLAN 항목은 아직 없다.
