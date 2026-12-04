@@ -242,11 +242,11 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | A07 | 응시자1(응시 중) | `GET /rest/v1/qz_questions?select=*&contest_id=eq.<C진행>` | `[]`. 응시 중에도 정답 미리 읽기 막힘 |
 | A08 | 응시자1(응시 중) | `POST /rest/v1/rpc/qz_get_attempt {attempt_id: <A1>}` | 200. 응답에 `correct_choice`, `evidence`, `criterion`, `evidence_source`, 원래 선택지 번호가 없음 |
 | A09 | 응시자1(제출 뒤, 공개 전) | `POST /rest/v1/rpc/qz_my_result {contest_id: <C진행>}` | 점수는 있고, 정답 선택지와 정오 정보가 없음 |
-| A10 | 응시자2 | `GET /rest/v1/qz_responses?select=*&attempt_id=eq.<A1>` | `[]`(공개 시각 뒤에도) |
+| A10 | 응시자2 | `GET /rest/v1/qz_responses?select=*&attempt_id=eq.<A1>` | 권한 오류(공개 시각 뒤에도) |
 | A11 | 응시자2 | `POST /rest/v1/rpc/qz_get_attempt {attempt_id: <A1>}` | 막힘 |
 | A12 | 응시자2 | `GET /rest/v1/qz_attempts?select=*&player_id=neq.<응시자2 id>` | `[]` |
 | A13 | 출제자2 | `POST /rest/v1/rpc/qz_contest_attempts {contest_id: <C진행>}`(출제자1의 대회) | 막힘 |
-| A14 | 출제자1 | `GET /rest/v1/qz_responses?select=*`(자기 대회 응시자의 답안) | `[]`(출제자도 답안을 읽지 않음, DESIGN 3.2절) |
+| A14 | 출제자1 | `GET /rest/v1/qz_responses?select=*`(자기 대회 응시자의 답안) | 권한 오류(출제자도 답안을 읽지 않음, DESIGN 3.2절) |
 
 ### 3.2 바꾸면 안 되는 것 바꾸기
 

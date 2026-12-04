@@ -135,7 +135,7 @@ quiz-contest/
 | **`id`** | `uuid` | PK | |
 | **`contest_id`** | `uuid` | NOT NULL, FK → `qz_contests(id)` ON DELETE CASCADE | |
 | **`body`** | `text` | NOT NULL, 길이 1~1000 | 본문 |
-| **`choices`** | `text[]` | NOT NULL, CHECK `array_length(choices, 1) = 4` | 선택지 4개(출제자가 넣은 순서) |
+| **`choices`** | `text[]` | NOT NULL, CHECK `array_length(choices, 1) = 4`, 글마다 길이 ≤ 200 | 선택지 4개(출제자가 넣은 순서) |
 | **`correct_choice`** | `smallint` | NOT NULL, CHECK 1~4 | 섞기 전 번호 |
 | **`approved`** | `boolean` | NOT NULL, 기본값 `false` | |
 | `criterion` | `text` | NOT NULL, 기본값 `''`, 길이 ≤ 1000 | 판단 기준(R-2.5-3 a) |
@@ -264,7 +264,7 @@ erDiagram
 | | 지우기 | ✗ | ✗ | ✗ |
 | `qz_attempt_items` | 읽기 | ✗ | 함수 | 함수 |
 | | 쓰기, 고치기, 지우기 | ✗ | ✗ | ✗ |
-| `qz_responses` | 읽기 | ✗ | 본인 응시 | 본인 응시 |
+| `qz_responses` | 읽기 | ✗ | 함수(본인 응시만, 원래 번호는 빼고) | 같음(자기 응시만) |
 | | 쓰기 | ✗ | 함수(답 고르기: 미제출, 제한 시간 안) | 같음(자기 응시만) |
 | | 고치기 | ✗ | 함수(답 다시 고르기: 미제출, 제한 시간 안) | 같음(자기 응시만) |
 | | 지우기 | ✗ | ✗ | ✗ |
@@ -276,7 +276,7 @@ erDiagram
 #### 3.3.1 공통 규칙
 
 - 모두 `SECURITY DEFINER`로 만든다. 이런 함수는 함수 주인의 권한으로 돌아 RLS를 건너뛰므로, 함수 안에서 `auth.uid()` 본인 확인, 역할, 시각, 대회 소유자를 직접 검사한다.
-- **`search_path`를 고정한다.** 모든 함수에 `set search_path = ''`를 붙이고, 함수 안의 이름은 `public.qz_contests`, `pg_catalog.now()`처럼 스키마까지 적는다. 그래야 누가 같은 이름의 가짜 테이블이나 함수를 다른 스키마에 만들어 끼워 넣을 수 없다.
+- **`search_path`를 고정한다.** 모든 함수에 `set search_path = ''`를 붙이고, 함수 안의 테이블과 우리가 만든 함수는 `public.qz_contests`처럼 스키마까지 적는다. 그래야 누가 같은 이름의 가짜 테이블이나 함수를 다른 스키마에 만들어 끼워 넣을 수 없다. `now()` 같은 기본 함수는 `pg_catalog`가 언제나 먼저 검색되므로 그대로 쓴다.
 - `EXECUTE` 권한은 `public`에서 회수하고, 필요한 역할(`anon`, `authenticated`)에만 준다.
 - 함수는 브라우저가 보낸 시각, 점수, 지각 여부를 인자로 받지 않는다(3.4절).
 - 검사에 걸리면 정해 둔 오류 코드로 예외를 낸다. 서버는 그 코드를 「막힘: …」 문구로 바꾼다.
@@ -493,7 +493,7 @@ DB 트리거 T8과 서버의 `lib/rules.ts`가 같은 규칙을 검사한다. DB
 |---|---|---|---|---|
 | R-2.3-1 공개 전 정답은 출제자만 | `qz_questions` 읽기는 본인 대회 출제자만 | 함수들이 공개 전 정답을 반환하지 않음 | 공개 시각 확인 | 공개 전 `correct-choice` 없음 |
 | R-2.3-2 제출 뒤 점수 바로, 맞고 틀림은 공개 뒤 | — | `qz_my_result`의 시각 분기 | — | S5-e, `my-answer-row`에 정오 글 없음 |
-| R-2.3-3 자기 답안만, 남의 점수는 순위표로만 | `qz_responses`, `qz_attempts` 읽기는 본인 행(출제자는 자기 대회 응시 행) | `qz_my_result`는 본인 응시만 | — | 남의 답안을 그리는 화면 없음 |
+| R-2.3-3 자기 답안만, 남의 점수는 순위표로만 | `qz_responses` 직접 읽기 없음, `qz_attempts` 읽기는 본인 행(출제자는 자기 대회 응시 행) | `qz_my_result`는 본인 응시만 | — | 남의 답안을 그리는 화면 없음 |
 | R-2.3-4 a 정상 제출만 순위표에 | — | `qz_leaderboard`가 `submitted_at` 있고 `is_late=false`만 | — | — |
 | R-2.3-4 b, c 네 항목만, 이메일 없음 | — | 함수가 네 항목만 반환, `qz_profiles`에 이메일 없음 | — | `rank`, `name`, `score`, `elapsed` |
 | R-2.3-4 d, e 같은 순위, 건너뛰기 | — | `rank()` | — | 숫자만 표시 |
