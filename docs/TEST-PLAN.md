@@ -96,7 +96,7 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | B4 | 내 답안과 점수 확인 | 응시자1 | B3 뒤 대회 화면의 `my-answers` | `my-score`에 숫자, `my-answer-row`가 문항 수만큼, `my-choice`가 고른 글 | 화면 캡처 |
 | B5 | 순위표 확인 | 응시자1 | 대회 화면의 순위표 | `leaderboard-row`에 `rank`, `name`, `score`, `elapsed`가 숫자(이름 제외)로 보임 | 화면 캡처 |
 | B6 | 외부인이 순위표 확인 | 외부인 | 로그아웃 → 첫 화면 `contest-link` → 대회 화면 순위표 | B5와 같은 행이 보임 | 화면 캡처 |
-| B7 | 깃허브 로그인이 깃허브 인증으로 이어짐 | 외부인 | `/login`의 `login-github` 클릭 | 주소가 `github.com/login/oauth/authorize`로 바뀜. 사용자가 직접 인증하면 배포 주소로 돌아옴 | P 대화 화면, 복귀 화면 캡처 |
+| B7 | 깃허브 로그인이 깃허브 인증으로 이어짐 | 외부인 | 첫 화면의 `login-github` 클릭 | 주소가 `github.com/login/oauth/authorize`로 바뀜. 사용자가 직접 인증하면 배포 주소로 돌아옴 | P 대화 화면, 복귀 화면 캡처 |
 | B8 | AI 초안 단추 | 출제자1 | 시작 전 대회에서 `source-text` → `ai-draft` | 초안이 생김(미승인). 실패하면 `result`가 「실패」로 시작하고 손으로 넣는 칸 안내 | 화면 캡처. 실패 경로는 로컬에서 키를 틀리게 해 따로 확인 |
 
 - 각 화면에서 공고 2.6.11 표지 점검 코드를 실행해, 그 화면에 있어야 할 표지가 ①에 모두 있는지 본다(R-2.6-13).

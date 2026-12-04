@@ -14,9 +14,8 @@ description: 퀴즈 대회 앱의 화면마다 공고 2.6절 채점용 표지(da
 
 | 화면 | 계정, 상태 | 있어야 할 표지(PRD 5장 기준) |
 |---|---|---|
-| S1 `/` | 외부인 | `contest-link`(대회가 있을 때), `build-sha`, `submitter` |
-| S1 `/` | 출제자 | 위 + `contest-new`, `logout` |
-| S2 `/login` | 외부인 | `login-email`, `login-password`, `login-submit`, `login-github`, `build-sha`, `submitter` |
+| S1 `/` | 외부인 | `login-email`, `login-password`, `login-submit`, `login-github`, `contest-link`(대회가 있을 때), `build-sha`, `submitter` |
+| S1 `/` | 출제자 | `contest-link`(대회가 있을 때), `contest-new`, `logout`, `build-sha`, `submitter`(로그인 칸은 없음) |
 | S4 `/contests/new` | 출제자 | `contest-title`, `contest-starts`, `contest-ends`, `contest-save` |
 | S5 시작 전 | 그 대회 출제자 | `source-text`, `source-save`, `ai-draft`, `question-body`, `question-choice-1`~`4`, `question-correct`, `question-criterion`, `question-evidence`, `question-evidence-source`, `question-save`, `question-approve`(미승인 초안마다) |
 | S5 진행 중 | 응시자, 응시 전 | `start-attempt`, `leaderboard-row`(행이 있을 때) |

@@ -152,10 +152,10 @@
 ### 단계 4. Supabase 연결, 채점용 이메일 로그인, 로그아웃
 
 - 만들 파일
-  - `lib/supabase/server.ts`, `lib/supabase/middleware.ts`, `middleware.ts`
+  - `lib/supabase/server.ts`, `lib/supabase/cookie-options.ts`, `proxy.ts`
   - `lib/auth.ts`(현재 사용자와 프로필)
   - `actions/auth.ts`(이메일 로그인, 로그아웃)
-  - `app/login/page.tsx`(`login-email`, `login-password`, `login-submit`)
+  - `components/LoginForm.tsx`(`login-email`, `login-password`, `login-submit`), 첫 화면 `app/page.tsx`에 둠
   - `components/Result.tsx`, `lib/result.ts`
   - 꼬리말에 `logout`
 - 그 밖에 할 일
@@ -189,6 +189,12 @@
 - 리뷰어 점검
   - 서버 2차 검사와 RLS 양쪽에서 NULL일 때만 허용하는가.
   - 표시 이름 길이 제한, 빈 값 처리.
+
+### 단계 6 전에 먼저 확인할 것: 표지 중복
+
+- `next.config.ts`의 `cacheComponents`가 켜져 있으면, 링크로 화면을 옮겨도 이전 화면이 숨은 채 DOM에 남는다(Next.js 문서 「Navigation with Activity」). 그러면 같은 `data-testid`가 두 개 이상 잡혀 채점 프로그램이 엉뚱한 요소를 찾을 수 있다.
+- 확인 방법: 단계 6에서 두 번째 화면을 만들자마자, 첫 화면에서 링크로 대회 화면에 간 뒤 콘솔에서 `document.querySelectorAll('[data-testid="contest-link"]').length`를 실행한다. 0이 아니면 첫 화면이 숨은 채 남은 것이다. 꼬리말의 표지(`build-sha` 등)는 모든 화면이 함께 쓰므로 이 확인에 쓰지 않는다.
+- 남아 있으면 단계 6을 이어 가기 전에 막는 방법을 정한다(예: `cacheComponents` 끄기).
 
 ### 단계 6. 대회 개최와 대회 목록(S1, S4, S5-a)
 
@@ -324,7 +330,7 @@
 
 ### 단계 13. 깃허브 로그인
 
-- 만들 파일: `actions/auth.ts`(깃허브 로그인 시작), `app/auth/callback/route.ts`, `app/login/page.tsx`(`login-github`)
+- 만들 파일: `actions/auth.ts`(깃허브 로그인 시작), `app/auth/callback/route.ts`, `components/LoginForm.tsx`(`login-github`)
 - 그 밖에 할 일
   - 깃허브에서 OAuth 앱을 만들고, 콜백 주소를 Supabase의 콜백 주소로 둔다.
   - Supabase Auth의 깃허브 공급자를 켜고 Client ID, Secret을 넣는다(앱 환경 변수에는 넣지 않음).

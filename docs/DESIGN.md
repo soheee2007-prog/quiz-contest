@@ -26,7 +26,7 @@
 |---|---|---|---|
 | S0 | (공통 꼬리말) | `app/layout.tsx` + `components/Footer.tsx` | `build-sha`, `submitter`, `logout` |
 | S1 | `/` | `app/page.tsx` | 대회 목록, `contest-new` |
-| S2 | `/login` | `app/login/page.tsx` | 이메일 로그인, 깃허브 로그인 |
+| S2 | (S1 안) | `components/LoginForm.tsx` | 이메일 로그인, 깃허브 로그인. 로그인하지 않았을 때만 보임 |
 | (콜백) | `/auth/callback` | `app/auth/callback/route.ts` | 깃허브 인증 뒤 코드 교환, 화면 없음 |
 | S3 | `/onboarding` | `app/onboarding/page.tsx` | 역할이 NULL인 사용자의 역할, 표시 이름 선택 |
 | S4 | `/contests/new` | `app/contests/new/page.tsx` | 대회 개최 |
@@ -49,7 +49,6 @@ quiz-contest/
 ├─ app/
 │  ├─ layout.tsx                 # 공통 틀 + 꼬리말(S0)
 │  ├─ page.tsx                   # S1 첫 화면
-│  ├─ login/page.tsx             # S2
 │  ├─ auth/callback/route.ts     # 깃허브 OAuth 코드 교환
 │  ├─ onboarding/page.tsx        # S3
 │  └─ contests/
@@ -65,18 +64,19 @@ quiz-contest/
 │  └─ attempt.ts                 # 응시 시작, 답 저장, 이탈 기록, 제출
 ├─ components/
 │  ├─ Footer.tsx
+│  ├─ LoginForm.tsx              # S2(첫 화면 안)
 │  ├─ Result.tsx                 # data-testid="result" 안내 상자
 │  ├─ contest/…                  # S5 영역 컴포넌트(1.1절 표)
 │  └─ attempt/AttemptRunner.tsx
 ├─ lib/
 │  ├─ supabase/server.ts         # 쿠키 세션을 쓰는 서버용 클라이언트(@supabase/ssr)
-│  ├─ supabase/middleware.ts     # 세션 갱신
+│  ├─ supabase/cookie-options.ts # 로그인 쿠키 설정
 │  ├─ auth.ts                    # 현재 사용자와 qz_profiles 행 읽기
 │  ├─ time.ts                    # 한국 시각 해석과 표시
 │  ├─ rules.ts                   # 승인 조건 검사(서버 쪽 2차 검사, DB와 같은 규칙)
 │  ├─ ai.ts                      # 오픈라우터 호출과 응답 검증
 │  └─ result.ts                  # 「제출」, 「지각」, 「막힘」, 「실패」 문구 만들기
-├─ middleware.ts                 # 매 요청 세션 갱신
+├─ proxy.ts                      # 매 요청 세션 갱신
 ├─ db/
 │  └─ schema.sql                 # 마감 판 DB 정의(테이블, 제약, 정책, 함수, 트리거)
 ├─ docs/                         # 공고, PRD, DESIGN, PLAN, TEST-PLAN
