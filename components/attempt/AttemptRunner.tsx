@@ -6,7 +6,7 @@
 // - 제한 시간이 지나도 선택지를 끄지 않는다. 판정은 DB가 한다.
 
 import { useEffect, useRef, useState } from "react";
-import { saveAnswer, submitAnswers } from "@/actions/attempt";
+import { recordLeave, saveAnswer, submitAnswers } from "@/actions/attempt";
 import Result from "@/components/Result";
 
 export type AttemptItem = {
@@ -17,15 +17,22 @@ export type AttemptItem = {
   selected: number | null; // 이미 고른 답의 화면 위치(1~4)
 };
 
-type Props = { contestId: string; deadline: string; serverNow: string; items: AttemptItem[] };
+type Props = {
+  contestId: string;
+  deadline: string;
+  serverNow: string;
+  leaveCount: number;
+  items: AttemptItem[];
+};
 
-export default function AttemptRunner({ contestId, deadline, serverNow, items }: Props) {
+export default function AttemptRunner({ contestId, deadline, serverNow, leaveCount, items }: Props) {
   const initial = () => Object.fromEntries(items.map((i) => [i.question_id, i.selected]));
   const [selected, setSelected] = useState<Record<string, number | null>>(initial);
   const saved = useRef<Record<string, number | null>>(initial()); // DB에 저장된 것으로 확인한 답
   const queue = useRef<Promise<void>>(Promise.resolve());
   const [message, setMessage] = useState<string | null>(null);
   const secondsLeft = useSecondsLeft(deadline, serverNow);
+  const leaves = useLeaveCount(contestId, leaveCount);
 
   function choose(questionId: string, position: number) {
     setSelected((s) => ({ ...s, [questionId]: position }));
@@ -66,6 +73,9 @@ export default function AttemptRunner({ contestId, deadline, serverNow, items }:
           ? `남은 시간 ${Math.floor(secondsLeft / 60)}분 ${String(secondsLeft % 60).padStart(2, "0")}초`
           : "제한 시간이 지났습니다. 지금 내면 지각(0점)으로 처리됩니다."}
       </p>
+      {leaves > 0 && (
+        <p className="leave-notice">응시 화면을 {leaves}번 벗어났습니다. 이 횟수는 출제자에게 보입니다.</p>
+      )}
       <ol className="attempt-list">
         {items.map((item) => (
           <li key={item.question_id} data-testid="attempt-question" className="attempt-question">
@@ -91,6 +101,38 @@ export default function AttemptRunner({ contestId, deadline, serverNow, items }:
       <Result message={message} />
     </section>
   );
+}
+
+// 화면 이탈 횟수(DESIGN 4.7절). 탭을 숨기거나(visibilitychange) 창의 초점을 잃으면(blur) 센다.
+// 두 이벤트가 함께 와도 "벗어난 상태"인 동안에는 1번만 세고, 돌아오면(보임, focus) 표시를 지운다.
+// 브라우저는 "1번 벗어났다"는 신호만 보내고, 화면의 숫자는 DB가 돌려준 값으로만 바꾼다.
+function useLeaveCount(contestId: string, initial: number) {
+  const [count, setCount] = useState(initial);
+  useEffect(() => {
+    let away = false;
+    const leave = () => {
+      if (away) return;
+      away = true;
+      recordLeave(contestId)
+        .then((n) => {
+          if (n !== null) setCount(n);
+        })
+        .catch(() => {});
+    };
+    const back = () => {
+      away = false;
+    };
+    const onVisibility = () => (document.hidden ? leave() : back());
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", leave);
+    window.addEventListener("focus", back);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", leave);
+      window.removeEventListener("focus", back);
+    };
+  }, [contestId]);
+  return count;
 }
 
 // 남은 시간(초). DB 현재 시각과 이 브라우저 시계의 차이를 맞춰 계산한다. 표시용이고 판정은 DB가 한다.

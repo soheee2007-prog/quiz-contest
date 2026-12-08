@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AttemptButton from "@/components/contest/AttemptButton";
+import AttemptList from "@/components/contest/AttemptList";
 import ContestInfo from "@/components/contest/ContestInfo";
 import Leaderboard from "@/components/contest/Leaderboard";
 import MyAnswers from "@/components/contest/MyAnswers";
@@ -47,6 +48,7 @@ async function Contest({ params }: { params: Promise<{ id: string }> }) {
     <>
       <ContestInfo contest={contest} />
       {isOwner && (started ? <StartedNotice /> : <SetterArea contestId={contest.id} />)}
+      {isOwner && <AttemptList contestId={contest.id} />}
       {!isOwner && <AttemptArea contest={contest} loggedIn={userId !== null} />}
       <Leaderboard contestId={contest.id} />
     </>

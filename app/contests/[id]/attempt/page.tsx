@@ -21,6 +21,7 @@ export default function AttemptPage({ params }: PageProps<"/contests/[id]/attemp
 type AttemptData = {
   deadline: string;
   now: string;
+  leave_count: number;
   submitted: boolean;
   items: AttemptItem[];
 };
@@ -53,7 +54,7 @@ async function Attempt({ params }: { params: Promise<{ id: string }> }) {
     <>
       {back}
       <h2>{contest.title}</h2>
-      <AttemptRunner contestId={id} deadline={a.deadline} serverNow={a.now} items={a.items} />
+      <AttemptRunner contestId={id} deadline={a.deadline} serverNow={a.now} leaveCount={a.leave_count} items={a.items} />
     </>
   );
 }

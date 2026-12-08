@@ -91,3 +91,16 @@ export async function submitAnswers(contestId: string): Promise<string> {
   const { score, is_late } = data as { score: number; is_late: boolean };
   return is_late ? "지각: 제한 시간이 지나 0점으로 처리했습니다." : `제출: ${score}점`;
 }
+
+// 화면 이탈 1번 기록(PLAN 단계 11). 횟수는 받지 않고, DB 함수가 정확히 1 올린 새 값을 돌려준다.
+// 기록하지 못하면(로그인 없음, 응시 없음, 이미 제출) null을 돌려주고 화면은 조용히 넘어간다.
+export async function recordLeave(contestId: string): Promise<number | null> {
+  if (!(await getUserId()) || !UUID.test(String(contestId))) return null;
+  const attempt = await findMyAttempt(contestId);
+  if (!attempt || attempt.submitted_at) return null;
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("qz_record_leave", { attempt_id: attempt.id });
+  if (error || typeof data !== "number") return null;
+  return data;
+}
