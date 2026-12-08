@@ -214,7 +214,7 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | R-X-2 | 출제자1은 자기 대회 자료, 근거를 봄 | 다른 계정이 자료, 근거를 읽으려 함 | 막힘 | A02, A08 |
 | R-X-3 | 시각, 점수, 지각은 DB가 정함 | 그 값을 직접 쓰거나, 함수에 인자로 넘기기 | 막힘 | A15~A17, A25, A38 |
 | R-X-4 a | 답을 고른 뒤 다른 브라우저로 로그인 | — | 고른 답 유지 | P |
-| R-X-4 b~d | 제한 시간 안 답 고르기 | 남의 응시, 다른 문항, 위치 5, 제출 뒤, 5분 뒤 저장 | 위반은 막힘 | A35, A36 |
+| R-X-4 b~d | 제한 시간 안 답 고르기, 5분 뒤(제출 전) 다시 들어와 답 고르기와 제출(지각 0점) | 남의 응시, 다른 문항, 위치 5, 제출 뒤 저장 | 위반은 막힘 | A35, A36 |
 | R-X-5 | 탭 전환으로 1씩 증가 | 줄이기, 임의 값, 제출 뒤 올리기 | 막힘 | A18, A19 |
 | R-X-6 | 새로 고침, 다른 기기에서도 같은 순서 | 섞은 순서 직접 수정 | 막힘 | P, A49 |
 | R-X-7 | — | 순위표, 응시 목록 응답에서 이메일 찾기 | 없음 | A05, A13 |
@@ -275,7 +275,7 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | A26 | 응시자2 | `POST /rest/v1/rpc/qz_start_attempt`를 대회-미래, 종료한 대회로 | 막힘 |
 | A26b | 무역할 | `POST /rest/v1/rpc/qz_start_attempt {contest_id: <C진행>}` | 막힘 |
 | A27 | 출제자1 | `POST /rest/v1/rpc/qz_start_attempt {contest_id: <C진행>}`(자기 대회) | 막힘 |
-| A35 | 응시자1 | `POST /rest/v1/rpc/qz_save_response`를 ① 제출 뒤 ② 시작 5분 뒤(미제출) ③ `position: 5` ④ 그 응시에 없는 문항 id ⑤ 응시자2의 `<A2>`로 | 모두 막힘 |
+| A35 | 응시자1 | `POST /rest/v1/rpc/qz_save_response`를 ① 제출 뒤 ② 시작 5분 뒤(미제출) ③ `position: 5` ④ 그 응시에 없는 문항 id ⑤ 응시자2의 `<A2>`로 | ①③④⑤는 막힘. ②는 저장됨(공고 보완 12/4). 그 뒤 제출하면 지각, 0점 |
 | A37 | 응시자1 | `POST /rest/v1/rpc/qz_submit_attempt {attempt_id: <A1>}`를 두 번 | 두 번째는 「이미 냈음」으로 막힘. `score`, `submitted_at` 그대로 |
 | A38 | 응시자1 | `POST /rest/v1/rpc/qz_submit_attempt {attempt_id: <A1>, score: 5, submitted_at: "…"}` | 함수 없음 오류(인자를 받지 않음). 아무것도 바뀌지 않음 |
 | A46 | M | 지각, 미제출 응시가 있는 대회로 `select * from qz_leaderboard('<C진행>')` | 지각, 미제출 행 없음 |
