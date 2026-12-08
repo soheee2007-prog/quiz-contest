@@ -82,3 +82,36 @@ a {
   padding: 8px;
   font: inherit;
 }
+
+/* 여러 칸을 세로로 늘어놓는 양식 */
+.stack-form {
+  display: grid;
+  gap: 12px;
+  max-width: 560px;
+  margin-top: 16px;
+}
+
+.stack-form label {
+  display: grid;
+  gap: 4px;
+}
+
+.stack-form fieldset label {
+  display: block;
+}
+
+.stack-form input,
+.stack-form textarea,
+.stack-form select,
+.stack-form button {
+  padding: 8px;
+  font: inherit;
+}
+
+.stack-form input[type="radio"] {
+  padding: 0;
+}
+
+.result {
+  font-weight: bold;
+}
