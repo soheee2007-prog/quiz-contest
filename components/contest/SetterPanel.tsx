@@ -32,16 +32,22 @@ export default function SetterPanel({ contestId, sourceText, questions }: Props)
       <Result message={state?.message} />
       {state?.notice && <p className="notice">{state.notice}</p>}
 
+      {/* 누른 단추의 intent(source 또는 ai)가 함께 간다. AI 초안은 자료 칸의 지금 글을 먼저 저장하고 그 글로 만든다. */}
       <form action={formAction} className="stack-form">
-        <input type="hidden" name="intent" value="source" />
         <input type="hidden" name="contest_id" value={contestId} />
         <label>
           자료(근거 문장은 이 글에서 그대로 따와야 합니다)
           <textarea data-testid="source-text" name="source_text" defaultValue={sourceText} rows={8} maxLength={20000} />
         </label>
-        <button data-testid="source-save" type="submit" disabled={pending}>
-          자료 저장
-        </button>
+        <div className="row-buttons">
+          <button data-testid="source-save" type="submit" name="intent" value="source" disabled={pending}>
+            자료 저장
+          </button>
+          <button data-testid="ai-draft" type="submit" name="intent" value="ai" disabled={pending}>
+            AI로 초안 만들기
+          </button>
+        </div>
+        {pending && <p>처리하는 중입니다. AI 초안은 30초쯤 걸릴 수 있습니다.</p>}
       </form>
 
       <h3>문항 넣기</h3>
