@@ -6,7 +6,7 @@
 // - 제한 시간이 지나도 선택지를 끄지 않는다. 판정은 DB가 한다.
 
 import { useEffect, useRef, useState } from "react";
-import { saveAnswer } from "@/actions/attempt";
+import { saveAnswer, submitAnswers } from "@/actions/attempt";
 import Result from "@/components/Result";
 
 export type AttemptItem = {
@@ -47,6 +47,18 @@ export default function AttemptRunner({ contestId, deadline, serverNow, items }:
     });
   }
 
+  // 제출은 같은 줄 뒤에 세운다. 답을 고르자마자 눌러도 남은 저장이 모두 끝난 뒤에 나간다.
+  // 낸 뒤에도 단추와 선택지는 끄지 않는다. 다시 누르면 서버와 DB가 「막힘: 이미 냈음」을 돌려준다.
+  function submit() {
+    queue.current = queue.current.then(async () => {
+      try {
+        setMessage(await submitAnswers(contestId));
+      } catch {
+        setMessage("막힘: 제출하지 못했습니다. 다시 눌러 주세요.");
+      }
+    });
+  }
+
   return (
     <section className="attempt">
       <p className="timer">
@@ -73,6 +85,9 @@ export default function AttemptRunner({ contestId, deadline, serverNow, items }:
           </li>
         ))}
       </ol>
+      <button data-testid="submit-answers" type="button" onClick={submit}>
+        답안 제출
+      </button>
       <Result message={message} />
     </section>
   );

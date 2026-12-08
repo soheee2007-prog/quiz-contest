@@ -73,3 +73,21 @@ export async function saveAnswer(contestId: string, questionId: string, position
   if (error) return blocked(error, "답을 저장하지 못했습니다.");
   return null;
 }
+
+// 제출(PLAN 단계 9). 답은 받지 않는다. DB 함수가 저장된 답으로 채점하고 submitted_at, 지각, 점수를 정한다.
+// 돌려주는 글은 result 상자에 그대로 보인다(「제출」, 「지각」, 「막힘」으로 시작).
+export async function submitAnswers(contestId: string): Promise<string> {
+  const userId = await getUserId();
+  if (!userId) return "막힘: 로그인이 필요합니다.";
+  if (!UUID.test(String(contestId))) return "막힘: 요청이 올바르지 않습니다.";
+
+  const attempt = await findMyAttempt(contestId);
+  if (!attempt) return "막힘: 이 대회에서 시작한 응시가 없습니다.";
+  if (attempt.submitted_at) return "막힘: 이미 냈음";
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("qz_submit_attempt", { attempt_id: attempt.id });
+  if (error) return blocked(error, "제출하지 못했습니다.");
+  const { score, is_late } = data as { score: number; is_late: boolean };
+  return is_late ? "지각: 제한 시간이 지나 0점으로 처리했습니다." : `제출: ${score}점`;
+}
