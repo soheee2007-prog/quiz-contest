@@ -173,3 +173,27 @@ h2 {
 .notice {
   color: #1a7f37;
 }
+
+/* 응시 화면 */
+.timer {
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.attempt-list {
+  display: grid;
+  gap: 16px;
+  padding-left: 20px;
+}
+
+.attempt-question .question-body {
+  margin-bottom: 4px;
+}
+
+.answer-choice {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0;
+  cursor: pointer;
+}

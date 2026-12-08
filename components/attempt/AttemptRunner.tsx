@@ -1,0 +1,91 @@
+// 2026-12-08 14:53 KST
+"use client";
+// 응시 화면의 움직이는 부분(S6): 문항 전체를 한 화면에 보이고, 답을 고를 때마다 저장한다.
+// - 문항마다 attempt-question 1개, 그 안에 answer-choice 4개(공고 2.6.6, 보완 12/4).
+// - 저장 요청은 차례로 줄 세워 보낸다. 앞 요청이 끝나야 다음 요청이 나간다(DESIGN 4.9절).
+// - 제한 시간이 지나도 선택지를 끄지 않는다. 판정은 DB가 한다.
+
+import { useEffect, useRef, useState } from "react";
+import { saveAnswer } from "@/actions/attempt";
+import Result from "@/components/Result";
+
+export type AttemptItem = {
+  question_id: string;
+  position: number;
+  body: string;
+  choices: string[];
+  selected: number | null; // 이미 고른 답의 화면 위치(1~4)
+};
+
+type Props = { contestId: string; deadline: string; serverNow: string; items: AttemptItem[] };
+
+export default function AttemptRunner({ contestId, deadline, serverNow, items }: Props) {
+  const initial = () => Object.fromEntries(items.map((i) => [i.question_id, i.selected]));
+  const [selected, setSelected] = useState<Record<string, number | null>>(initial);
+  const saved = useRef<Record<string, number | null>>(initial()); // DB에 저장된 것으로 확인한 답
+  const queue = useRef<Promise<void>>(Promise.resolve());
+  const [message, setMessage] = useState<string | null>(null);
+  const secondsLeft = useSecondsLeft(deadline, serverNow);
+
+  function choose(questionId: string, position: number) {
+    setSelected((s) => ({ ...s, [questionId]: position }));
+    queue.current = queue.current.then(async () => {
+      let problem: string | null;
+      try {
+        problem = await saveAnswer(contestId, questionId, position);
+      } catch {
+        problem = "막힘: 답을 저장하지 못했습니다. 다시 골라 주세요.";
+      }
+      if (problem) {
+        // 저장에 실패하면 마지막으로 저장된 답으로 되돌린다.
+        setSelected((s) => ({ ...s, [questionId]: saved.current[questionId] ?? null }));
+        setMessage(problem);
+      } else {
+        saved.current[questionId] = position;
+        setMessage(null);
+      }
+    });
+  }
+
+  return (
+    <section className="attempt">
+      <p className="timer">
+        {secondsLeft > 0
+          ? `남은 시간 ${Math.floor(secondsLeft / 60)}분 ${String(secondsLeft % 60).padStart(2, "0")}초`
+          : "제한 시간이 지났습니다. 지금 내면 지각(0점)으로 처리됩니다."}
+      </p>
+      <ol className="attempt-list">
+        {items.map((item) => (
+          <li key={item.question_id} data-testid="attempt-question" className="attempt-question">
+            <p className="question-body">{item.body}</p>
+            {item.choices.map((choice, i) => (
+              <label key={i} data-testid="answer-choice" className="answer-choice">
+                <input
+                  type="radio"
+                  name={`q-${item.question_id}`}
+                  value={i + 1}
+                  checked={selected[item.question_id] === i + 1}
+                  onChange={() => choose(item.question_id, i + 1)}
+                />
+                {choice}
+              </label>
+            ))}
+          </li>
+        ))}
+      </ol>
+      <Result message={message} />
+    </section>
+  );
+}
+
+// 남은 시간(초). DB 현재 시각과 이 브라우저 시계의 차이를 맞춰 계산한다. 표시용이고 판정은 DB가 한다.
+function useSecondsLeft(deadline: string, serverNow: string) {
+  const end = Date.parse(deadline);
+  const [now, setNow] = useState(() => Date.parse(serverNow));
+  useEffect(() => {
+    const offset = Date.parse(serverNow) - Date.now();
+    const id = setInterval(() => setNow(Date.now() + offset), 1000);
+    return () => clearInterval(id);
+  }, [serverNow]);
+  return Math.max(0, Math.ceil((end - now) / 1000));
+}

@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import AttemptButton from "@/components/contest/AttemptButton";
 import ContestInfo from "@/components/contest/ContestInfo";
 import SetterPanel from "@/components/contest/SetterPanel";
-import { getUserId } from "@/lib/auth";
+import { findMyAttempt } from "@/lib/attempt";
+import { getProfile, getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export default function ContestPage({ params }: PageProps<"/contests/[id]">) {
@@ -43,8 +45,43 @@ async function Contest({ params }: { params: Promise<{ id: string }> }) {
     <>
       <ContestInfo contest={contest} />
       {isOwner && (started ? <StartedNotice /> : <SetterArea contestId={contest.id} />)}
+      {!isOwner && <AttemptArea contest={contest} loggedIn={userId !== null} />}
     </>
   );
+}
+
+// 응시 영역(S5-d). 응시가 없으면 start-attempt, 제출 전 응시가 있으면 표지 없는 「이어 풀기」 링크.
+async function AttemptArea({
+  contest,
+  loggedIn,
+}: {
+  contest: { id: string; starts_at: string; ends_at: string };
+  loggedIn: boolean;
+}) {
+  if (!loggedIn) return <p>로그인하면 이 대회에 응시할 수 있습니다.</p>;
+  const profile = await getProfile();
+  if (!profile?.role) {
+    return (
+      <p>
+        응시하려면 먼저 <Link href="/onboarding">역할을 정해 주세요</Link>.
+      </p>
+    );
+  }
+
+  const attempt = await findMyAttempt(contest.id);
+  if (attempt?.submitted_at) return <p>이 대회의 답안을 제출했습니다.</p>;
+  if (attempt) {
+    return (
+      <p>
+        <Link href={`/contests/${contest.id}/attempt`}>이어 풀기</Link>
+      </p>
+    );
+  }
+
+  const t = now();
+  if (t < new Date(contest.starts_at).getTime()) return <p>대회가 시작되면 응시할 수 있습니다.</p>;
+  if (t >= new Date(contest.ends_at).getTime()) return <p>대회가 끝나 새로 응시할 수 없습니다.</p>;
+  return <AttemptButton contestId={contest.id} />;
 }
 
 // 서버 시각(밀리초). 화면 표시용 판단이고, 최종 판정은 DB의 now()가 한다.
