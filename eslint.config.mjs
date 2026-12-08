@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Playwright MCP 시험 스크립트와 산출물(커밋하지 않음)
+    ".playwright-mcp/**",
   ]),
 ]);
 
