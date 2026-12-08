@@ -10,16 +10,23 @@ import { formatKst } from "@/lib/time";
 
 const ROLE_NAMES = { setter: "출제자", player: "응시자" };
 
-export default function Home() {
+export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <>
       <h1>퀴즈 대회</h1>
       <Suspense fallback={<p>불러오는 중입니다.</p>}>
+        <LoginFailed searchParams={searchParams} />
         <Account />
         <ContestList />
       </Suspense>
     </>
   );
+}
+
+// 깃허브 인증에서 돌아왔지만 로그인하지 못했을 때(/auth/callback이 ?login=failed로 보냄)
+async function LoginFailed({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
+  if ((await searchParams).login !== "failed") return null;
+  return <p role="alert">깃허브 로그인을 마치지 못했습니다. 다시 시도해 주세요.</p>;
 }
 
 async function Account() {
