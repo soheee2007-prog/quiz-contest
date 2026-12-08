@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import ContestInfo from "@/components/contest/ContestInfo";
+import SetterPanel from "@/components/contest/SetterPanel";
 import { getUserId } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,15 +27,45 @@ async function Contest({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!UUID.test(id)) notFound();
 
-  // 요청이 온 뒤의 로그인 상태로 그린다.
-  await getUserId();
+  const userId = await getUserId();
   const supabase = await createClient();
   const { data: contest } = await supabase
     .from("qz_contests")
-    .select("id, title, starts_at, ends_at")
+    .select("id, setter_id, title, starts_at, ends_at")
     .eq("id", id)
     .maybeSingle();
   if (!contest) notFound();
 
-  return <ContestInfo contest={contest} />;
+  const isOwner = userId !== null && contest.setter_id === userId;
+  const started = new Date(contest.starts_at).getTime() <= now();
+
+  return (
+    <>
+      <ContestInfo contest={contest} />
+      {isOwner && (started ? <StartedNotice /> : <SetterArea contestId={contest.id} />)}
+    </>
+  );
+}
+
+// 서버 시각(밀리초). 화면 표시용 판단이고, 최종 판정은 DB의 now()가 한다.
+function now() {
+  return Date.now();
+}
+
+function StartedNotice() {
+  return <p>대회가 시작되어 자료와 문항을 더 고칠 수 없습니다.</p>;
+}
+
+// 그 대회 출제자에게만 자료, 문항(정답, 근거 포함)을 읽어 보낸다. RLS도 출제자에게만 행을 준다.
+async function SetterArea({ contestId }: { contestId: string }) {
+  const supabase = await createClient();
+  const [{ data: source }, { data: questions }] = await Promise.all([
+    supabase.from("qz_contest_sources").select("source_text").eq("contest_id", contestId).maybeSingle(),
+    supabase
+      .from("qz_questions")
+      .select("id, body, choices, correct_choice, criterion, evidence, evidence_source, approved")
+      .eq("contest_id", contestId)
+      .order("created_at"),
+  ]);
+  return <SetterPanel contestId={contestId} sourceText={source?.source_text ?? ""} questions={questions ?? []} />;
 }

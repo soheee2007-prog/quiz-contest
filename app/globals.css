@@ -142,3 +142,34 @@ h2 {
   gap: 4px 12px;
   margin-top: 8px;
 }
+
+/* 출제 영역 */
+.setter-panel h3 {
+  margin-top: 20px;
+}
+
+.question-list {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.question-list ol {
+  padding-left: 20px;
+}
+
+.question-meta {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.row-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.notice {
+  color: #1a7f37;
+}
