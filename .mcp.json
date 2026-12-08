@@ -9,7 +9,9 @@
       "args": [
         "/c",
         "npx",
-        "@playwright/mcp@0.0.86"
+        "@playwright/mcp@0.0.86",
+        "--browser",
+        "msedge"
       ]
     }
   }
