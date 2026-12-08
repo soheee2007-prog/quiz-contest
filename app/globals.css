@@ -197,3 +197,16 @@ h2 {
   padding: 4px 0;
   cursor: pointer;
 }
+
+/* 순위표 */
+.leaderboard {
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.leaderboard th,
+.leaderboard td {
+  border: 1px solid #ccc;
+  padding: 4px 12px;
+  text-align: left;
+}

@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AttemptButton from "@/components/contest/AttemptButton";
 import ContestInfo from "@/components/contest/ContestInfo";
+import Leaderboard from "@/components/contest/Leaderboard";
+import MyAnswers from "@/components/contest/MyAnswers";
 import SetterPanel from "@/components/contest/SetterPanel";
 import { findMyAttempt } from "@/lib/attempt";
 import { getProfile, getUserId } from "@/lib/auth";
@@ -46,6 +48,7 @@ async function Contest({ params }: { params: Promise<{ id: string }> }) {
       <ContestInfo contest={contest} />
       {isOwner && (started ? <StartedNotice /> : <SetterArea contestId={contest.id} />)}
       {!isOwner && <AttemptArea contest={contest} loggedIn={userId !== null} />}
+      <Leaderboard contestId={contest.id} />
     </>
   );
 }
@@ -69,7 +72,7 @@ async function AttemptArea({
   }
 
   const attempt = await findMyAttempt(contest.id);
-  if (attempt?.submitted_at) return <p>이 대회의 답안을 제출했습니다.</p>;
+  if (attempt?.submitted_at) return <MyAnswers contestId={contest.id} endsAt={contest.ends_at} />;
   if (attempt) {
     return (
       <p>
