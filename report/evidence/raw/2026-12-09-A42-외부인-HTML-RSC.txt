@@ -1,0 +1,59 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144259
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+--- HTML /contests/42a7f8eb-7b0a-4913-9402-cf04b1ce03fa 상태=200 길이=10437 형식=text/html; charset=utf-8
+  '한라산의 높이는' 나온 횟수: 0
+  '1947미터' 나온 횟수: 0
+  '태양계에서 가장 큰' 나온 횟수: 0
+  '목성' 나온 횟수: 0
+  '한국천문연구원' 나온 횟수: 0
+  'correct_choice' 나온 횟수: 0
+  'evidence' 나온 횟수: 0
+  'source_text' 나온 횟수: 0
+--- RSC /contests/42a7f8eb-7b0a-4913-9402-cf04b1ce03fa 상태=200 길이=5199 형식=text/x-component
+  '한라산의 높이는' 나온 횟수: 0
+  '1947미터' 나온 횟수: 0
+  '태양계에서 가장 큰' 나온 횟수: 0
+  '목성' 나온 횟수: 0
+  '한국천문연구원' 나온 횟수: 0
+  'correct_choice' 나온 횟수: 0
+  'evidence' 나온 횟수: 0
+  'source_text' 나온 횟수: 0
+--- HTML /contests/5fa7d1e9-7049-4c55-9ef4-b1a81ed8f8b1 상태=200 길이=11343 형식=text/html; charset=utf-8
+  '바다는 무슨 색' 나온 횟수: 0
+  '파랑' 나온 횟수: 0
+  '바다는 파랗다' 나온 횟수: 0
+  'correct_choice' 나온 횟수: 0
+  'evidence' 나온 횟수: 0
+  'source_text' 나온 횟수: 0
+  '@' 나온 횟수: 2
+--- RSC /contests/5fa7d1e9-7049-4c55-9ef4-b1a81ed8f8b1 상태=200 길이=5733 형식=text/x-component
+  '바다는 무슨 색' 나온 횟수: 0
+  '파랑' 나온 횟수: 0
+  '바다는 파랗다' 나온 횟수: 0
+  'correct_choice' 나온 횟수: 0
+  'evidence' 나온 횟수: 0
+  'source_text' 나온 횟수: 0
+  '@' 나온 횟수: 2
+--- 첫 화면
+상태=200 '@' 횟수=4 build-sha: a433e2f
+**********************
+Windows PowerShell transcript end
+End time: 20261209144310
+**********************

@@ -1,0 +1,39 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144655
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+--- / 상태=200
+  X-Frame-Options: (없음)
+  Content-Security-Policy: (없음)
+  X-Content-Type-Options: (없음)
+  Referrer-Policy: (없음)
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: (없음)
+--- /contests/5fa7d1e9-7049-4c55-9ef4-b1a81ed8f8b1 상태=200
+  X-Frame-Options: (없음)
+  Content-Security-Policy: (없음)
+  X-Content-Type-Options: (없음)
+  Referrer-Policy: (없음)
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Permissions-Policy: (없음)
+--- db/schema.sql 있는지
+False
+**********************
+Windows PowerShell transcript end
+End time: 20261209144658
+**********************

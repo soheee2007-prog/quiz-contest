@@ -1,0 +1,61 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144237
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+--- A01 qz_questions
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- A02 qz_contest_sources
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- A03 qz_profiles
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- A04 qz_attempts
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- A04 qz_responses
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- A04 qz_attempt_items
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (401) 권한이 없음 오류를 반환했습니다."
+401
+--- 참고 qz_contests(공개 목록)
+200 [{"id":"42a7f8eb-7b0a-4913-9402-cf04b1ce03fa","setter_id":"f63f0b3b-d84b-4d64-9acc-107e2c78ca25","title":"시험 대회 1(시각 확인)","starts_at":"2026-12-15T00:00:00+00:00","ends_at":"2026-12-15T01:00:00+00:00","created_at":"2026-12-08T05:27:18.895426+00:00"}, 
+ {"id":"4eb14ded-e911-41f7-8c58-6fa4f96a1d4b","setter_id":"f63f0b3b-d84b-4d64-9acc-107e2c78ca25","title":"시험 대회 2(표지 중복 확인)","starts_at":"2026-12-15T00:00:00+00:00","ends_at":"2026-12-15T00:06:00+00:00","created_at":"2026-12-08T05:30:10.581934+00:00"}]
+--- A05 qz_leaderboard
+200 [{"rank":1,"display_name":"시험응시자C","score":5,"elapsed_seconds":3}]
+--- A06 qz_get_attempt
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+401
+--- A06 qz_my_result
+PS>TerminatingError(Invoke-WebRequest): "{"code":"42501","details":null,"hint":null,"message":"permission denied for function qz_my_result"}"
+401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function qz_my_result"}
+--- A06 qz_contest_attempts
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+401
+--- A06 qz_start_attempt
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+401
+--- 외부인 INSERT qz_contests
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+401
+**********************
+Windows PowerShell transcript end
+End time: 20261209144244
+**********************

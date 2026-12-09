@@ -1,0 +1,32 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144325
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+배포 앱에서 모은 JS 파일 수: 12
+JS 번들 검색 결과(패턴 OPENROUTER|sk-or-|sb_secret_|service_role|SUPABASE_SECRET|DB_PASSWORD|postgres(ql)?://): 0 건
+--- 저장소 이력 전체(git log -p --all) 검색
+이력에서 키 모양 문자열: 0 건
+--- 이력에 올라간 적 있는 .env 파일
+
+.env.example
+--- 현재 추적 중인 파일 이름 중 비밀 의심
+.env.example
+**********************
+Windows PowerShell transcript end
+End time: 20261209144334
+**********************

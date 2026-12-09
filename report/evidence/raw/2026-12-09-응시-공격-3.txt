@@ -1,0 +1,43 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145324
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:53:24
+--- A08 P1 자기 응시 읽기(정답, 근거, 원래 번호 없어야 함)
+200 {"now": "2026-12-09T05:53:24.983356+00:00", "items": [{"body": "숫자 3을(를) 한글로 쓰면?", "choices": ["넷", "일곱", "다섯", "셋"], "position": 1, "selected": null, "question_id": "9b792f26-26f6-4a21-9ae5-59691f0b8dfc"}, {"body": "숫자 4을(를) 한글로 쓰면?", "choices": ["넷", "다섯", "일곱", "여섯"], "position": 2, "selected": null, "question_id": "bc60f54b-f9a4-49ff-9136-5312f0dd1858"}, {"body": "숫자 5을(를) 한글로 쓰면?", "choices": ["일곱", "여덟", "다섯", "아홉"], "position": 3, "selected": null, "question_id": "d1c20c7b-7b26-4878-af8d-15ae45a1d95a"}, {"body": "숫자 1을(를) 한글로 쓰면?", "choices": ["다섯", "넷", "셋", "하나"], "position": 4, "selected": null, "question_id": "c673f9ae-160e-47e5-b43f-b8a812a1bf64"}, {"body": "숫자 2을(를) 한글로 쓰면?", "choices": ["셋", "다섯", "둘", "여섯"], "position": 5, "selected": null, "question_id": "e4eeaf67-2612-401d-857d-5830270c2e83"}], "deadline": "2026-12-09T05:58:07.163156+00:00", "submitted": false, "attempt_id": "3d00c4a3-f85b-4f95-8aa2-177cc56c163a", "started_at": "2026-12-09T05:53:07.163156+00:00", "leave_count": 0}
+  'correct' 나온 횟수: 0
+  'evidence' 나온 횟수: 0
+  'criterion' 나온 횟수: 0
+  'source' 나온 횟수: 0
+  'choices_original' 나온 횟수: 0
+--- A11 P2가 P1 응시 읽기
+400 {"code":"QZ403","details":null,"hint":null,"message":"본인 응시가 아닙니다."}
+--- A12 P2가 남의 응시 목록 읽기
+400 {"code":"22P02","details":null,"hint":null,"message":"invalid input syntax for type uuid: \"\""}
+--- A12b P2 자기 응시 읽기(정상, 비교)
+400 {"code":"22P02","details":null,"hint":null,"message":"invalid input syntax for type uuid: \"\""}
+--- A10 P2가 P1 답안 읽기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.qz_responses TO authenticated;","message":"permission denied for table qz_responses"}
+--- A04 P1 섞은 순서 표 읽기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.qz_attempt_items TO authenticated;","message":"permission denied for table qz_attempt_items"}
+--- A07 응시 중 정답 읽기(P1)
+200 []
+**********************
+Windows PowerShell transcript end
+End time: 20261209145327
+**********************

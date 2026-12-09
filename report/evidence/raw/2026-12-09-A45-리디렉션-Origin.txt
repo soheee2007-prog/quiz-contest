@@ -1,0 +1,51 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144424
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+--- A45 /auth/callback?next=https://example.com
+307 Location=https://quiz-contest-chi.vercel.app/?login=failed
+--- A45 /auth/callback?code=가짜&next=//example.com
+307 Location=https://quiz-contest-chi.vercel.app/?login=failed
+--- A45 /auth/callback?redirect_to=https://example.com
+307 Location=https://quiz-contest-chi.vercel.app/?login=failed
+--- A45 X-Forwarded-Host 위조
+307 Location=https://quiz-contest-chi.vercel.app/?login=failed
+--- A45 /login?next=https://example.com
+>> TerminatingError(Invoke-WebRequest): "원격 서버에서 (404) 찾을 수 없음 오류를 반환했습니다."
+404 Location=
+--- 위조 Origin: loginWithGithub, Origin=https://evil.example
+>> TerminatingError(Invoke-WebRequest): "The remote server returned an error: (500) Internal Server Error."
+500  Location=
+--- 정상 Origin 비교: loginWithGithub, Origin=https://quiz-contest-chi.vercel.app
+200
+--- Origin 없음: loginWithGithub
+200 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"막힘: 이 주소에서는 깃허브 로그인을 시작할 수 없습니다."
+--- 위조 Origin: createContest(외부인)
+>> TerminatingError(Invoke-WebRequest): "The remote server returned an error: (500) Internal Server Error."
+500  Location=
+--- 정상 Origin: createContest(외부인, 로그인 없음)
+>> TerminatingError(Invoke-WebRequest): "The remote server returned an error: (500) Internal Server Error."
+500  Location=
+--- 정상 Origin: startAttempt(외부인)
+>> TerminatingError(Invoke-WebRequest): "The remote server returned an error: (500) Internal Server Error."
+500  Location=
+**********************
+Windows PowerShell transcript end
+End time: 20261209144429
+**********************

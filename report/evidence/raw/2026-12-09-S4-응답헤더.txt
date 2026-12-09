@@ -1,0 +1,26 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209150359
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+PS> git log -1 --oneline
+
+PS> curl.exe -sS -D - -o NUL https://quiz-contest-chi.vercel.app/
+
+**********************
+Windows PowerShell transcript end
+End time: 20261209150400
+**********************

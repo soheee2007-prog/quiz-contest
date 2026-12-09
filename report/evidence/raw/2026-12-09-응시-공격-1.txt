@@ -1,0 +1,36 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145142
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:51:42
+--- 정상: P1 짧음 응시 시작(RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"지금은 이 대회에 응시할 수 있는 시간이 아닙니다."}
+--- 정상: P1 진행 응시 시작(서버 액션)
+HTTP/1.1 500 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:E{"digest":"501892294"}
+--- 정상: P2 진행 응시 시작(RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"지금은 이 대회에 응시할 수 있는 시간이 아닙니다."}
+--- A26 시작 전 대회(미래) 응시 시작(P1, 서버 액션)
+HTTP/1.1 500 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:E{"digest":"501892294"}
+--- A26 시작 전 대회(미래) 응시 시작(P1, RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"지금은 이 대회에 응시할 수 있는 시간이 아닙니다."}
+**********************
+Windows PowerShell transcript end
+End time: 20261209145145
+**********************

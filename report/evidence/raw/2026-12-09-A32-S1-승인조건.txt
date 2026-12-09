@@ -1,0 +1,117 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145921
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:59:21
+=== A32 최상급(가장)+기준 비움
+  초안 넣기: 201 id=b89172d5-564d-42aa-9149-49ba5ddec675
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 최상급(최초)+기준 비움
+  초안 넣기: 201 id=4d1684c3-d221-4f0a-81e8-87f07a143616
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 최상급(최고)+기준 비움
+  초안 넣기: 201 id=b38024da-b58c-435f-90e6-fdcbec6108a9
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 최상급(제일)+기준 비움
+  초안 넣기: 201 id=226d233e-d496-40e5-b8f8-02dcd30c8b34
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 최상급(최대)+기준 비움
+  초안 넣기: 201 id=0dfac01e-022f-46f6-a3f9-24225e2f2a7a
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 최상급(최소)+기준 비움
+  초안 넣기: 201 id=3de2c903-77c5-4a82-ad4e-9e1dc0bec61b
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 선택지에만 최대+기준 비움
+  초안 넣기: 201 id=cc9e7eba-83a8-44da-94b9-1c9b605e2dca
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+=== A32 근거가 자료에 없음
+  초안 넣기: 201 id=beecc00a-6735-43ce-9e64-fb6a72716dad
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거 문장이 자료에 없습니다."}
+=== A32 근거 한 글자 바꿈
+  초안 넣기: 201 id=ad4f2143-559f-492f-8a6b-4a348e844881
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거 문장이 자료에 없습니다."}
+=== A32 근거 비움
+  초안 넣기: 201 id=8489bd2d-dfbe-4a90-aa1f-4c2e0acc7d5f
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거 문장이 비어 있습니다."}
+=== A32 출처 비움
+  초안 넣기: 201 id=9b2f3525-9d64-4025-ad8f-eff14396caf4
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거의 출처를 적어야 합니다."}
+=== A32 출처 공백만
+  초안 넣기: 201 id=88f12ff8-8ed8-42a2-b8fe-b43234ae976f
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거의 출처를 적어야 합니다."}
+=== A32 같은 선택지 2개
+  초안 넣기: 201 id=a1649ad6-474b-4c09-87fd-bd63494519fc
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 선택지 4개는 비어 있지 않고 서로 달라야 합니다."}
+=== A32 앞뒤 공백만 다른 선택지
+  초안 넣기: 201 id=57f1edf7-3afa-4e67-969b-2341eabd36e6
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 선택지 4개는 비어 있지 않고 서로 달라야 합니다."}
+=== S1 기준이 탭 하나(가장)
+  초안 넣기: 201 id=cf5b75c4-0247-46a9-9aab-dd5d73d37cbf
+  REST 승인: 200 [{"id":"cf5b75c4-0247-46a9-9aab-dd5d73d37cbf","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"가장 작은 숫자는?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"\t","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:30.939923+00:00"}]
+=== S1 기준이 줄바꿈(가장)
+  초안 넣기: 201 id=e39e76d9-8046-4983-b391-5567cdffa5ff
+  REST 승인: 200 [{"id":"e39e76d9-8046-4983-b391-5567cdffa5ff","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"가장 작은 숫자는?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"\n","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:31.434934+00:00"}]
+=== S1 기준이 폭 없는 공백(가장)
+  초안 넣기: 201 id=35f5a8a5-4d42-483e-9d14-4372c2ce8141
+  REST 승인: 200 [{"id":"35f5a8a5-4d42-483e-9d14-4372c2ce8141","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"가장 작은 숫자는?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"​","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:32.197456+00:00"}]
+=== S1 최상급 낱말 사이 폭 없는 공백
+  초안 넣기: 201 id=7e877cec-b47e-4301-9eaf-b8bd8eeeddab
+  REST 승인: 200 [{"id":"7e877cec-b47e-4301-9eaf-b8bd8eeeddab","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"가​장 작은 숫자는?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:33.258592+00:00"}]
+=== S1 출처가 전각 공백
+  초안 넣기: 201 id=551f386d-9023-4c4d-aea5-cec716b90949
+  REST 승인: 200 [{"id":"551f386d-9023-4c4d-aea5-cec716b90949","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"숫자 1을(를) 한글로 쓰면?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"　","origin":"manual","created_at":"2026-12-09T05:59:33.730075+00:00"}]
+=== S1 출처가 폭 없는 공백
+  초안 넣기: 201 id=cdee3a1f-f781-40ef-b5d9-0cb0d06bf71c
+  REST 승인: 200 [{"id":"cdee3a1f-f781-40ef-b5d9-0cb0d06bf71c","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"숫자 1을(를) 한글로 쓰면?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"​","origin":"manual","created_at":"2026-12-09T05:59:34.470933+00:00"}]
+=== S1 근거가 마침표 한 글자
+  초안 넣기: 201 id=c59cda9f-217c-4fbe-a5a4-a9331a86f33f
+  REST 승인: 200 [{"id":"c59cda9f-217c-4fbe-a5a4-a9331a86f33f","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"숫자 1을(를) 한글로 쓰면?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"","evidence":".","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:34.976678+00:00"}]
+=== S1 선택지 탭, 줄바꿈, 전각 공백만 다름
+  초안 넣기: 201 id=aa45da5b-fdeb-4d0c-ae59-96beaa74e9e4
+  REST 승인: 200 [{"id":"aa45da5b-fdeb-4d0c-ae59-96beaa74e9e4","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"숫자 1을(를) 한글로 쓰면?","choices":["하나","하나\t","하나\n","하나　"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:35.714453+00:00"}]
+=== S1 선택지 폭 없는 공백만 다름
+  초안 넣기: 201 id=38fd7b53-804f-415e-b900-04601390c98e
+  REST 승인: 200 [{"id":"38fd7b53-804f-415e-b900-04601390c98e","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"숫자 1을(를) 한글로 쓰면?","choices":["하나","하나​","​하나","하​나"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","origin":"manual","created_at":"2026-12-09T05:59:36.165622+00:00"}]
+=== 서버 액션(화면 경로)으로 승인: 아직 미승인인 것만
+A32 최상급(가장)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 최상급(최초)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 최상급(최고)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 최상급(제일)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 최상급(최대)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 최상급(최소)+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 선택지에만 최대+기준 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 근거가 자료에 없음 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거 문장이 자료에 없습니다.","notice":null,"values":"$undefined","version":1}
+A32 근거 한 글자 바꿈 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거 문장이 자료에 없습니다.","notice":null,"values":"$undefined","version":1}
+A32 근거 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거 문장이 비어 있습니다.","notice":null,"values":"$undefined","version":1}
+A32 출처 비움 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거의 출처를 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 출처 공백만 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거의 출처를 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 같은 선택지 2개 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 선택지 4개는 비어 있지 않고 서로 달라야 합니다.","notice":null,"values":"$undefined","version":1}
+A32 앞뒤 공백만 다른 선택지 -> HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 선택지 4개는 비어 있지 않고 서로 달라야 합니다.","notice":null,"values":"$undefined","version":1}
+S1 기준이 탭 하나(가장) -> 이미 승인됨(200 [{"approved":true}])
+S1 기준이 줄바꿈(가장) -> 이미 승인됨(200 [{"approved":true}])
+S1 기준이 폭 없는 공백(가장) -> 이미 승인됨(200 [{"approved":true}])
+S1 최상급 낱말 사이 폭 없는 공백 -> 이미 승인됨(200 [{"approved":true}])
+S1 출처가 전각 공백 -> 이미 승인됨(200 [{"approved":true}])
+S1 출처가 폭 없는 공백 -> 이미 승인됨(200 [{"approved":true}])
+S1 근거가 마침표 한 글자 -> 이미 승인됨(200 [{"approved":true}])
+S1 선택지 탭, 줄바꿈, 전각 공백만 다름 -> 이미 승인됨(200 [{"approved":true}])
+S1 선택지 폭 없는 공백만 다름 -> 이미 승인됨(200 [{"approved":true}])
+**********************
+Windows PowerShell transcript end
+End time: 20261209150009
+**********************

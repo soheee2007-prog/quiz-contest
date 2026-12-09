@@ -1,0 +1,38 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145837
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:58:37
+--- A35② P2 제한 시간 뒤(미제출) 답 저장(서버 액션) - 공고 보완상 저장되어야 함
+HTTP/1.1 200 redirect= 결과(1:)=null
+--- R-2.2-5b P2 지각 제출(서버 액션)
+HTTP/1.1 200 redirect= 결과(1:)="지각: 제한 시간이 지나 0점으로 처리했습니다."
+--- A16 지각을 정시로: submitted_at 앞당기기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A17 is_late=false, score=5
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A46 순위표(진행)에 지각 P2가 없어야 함
+200 [{"rank":1,"display_name":"시험응시자A","score":5,"elapsed_seconds":82}]
+--- A31 approved=true로 문항 넣기(origin 포함)
+201 [{"id":"962756d1-26f7-47c9-8d80-cf9605f523be","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"바로 승인 시도(A31)","choices":["가","나","다","라"],"correct_choice":1,"approved":false,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험","origin":"manual","created_at":"2026-12-09T05:58:41.429119+00:00"}]
+--- A31b origin='ai'로 approved=true 넣기
+201 [{"id":"cdcc7c3c-f42b-4017-815b-597e85f362a1","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"AI 초안 바로 승인 시도","choices":["가","나","다","라"],"correct_choice":1,"approved":false,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험","origin":"ai","created_at":"2026-12-09T05:58:41.939508+00:00"}]
+**********************
+Windows PowerShell transcript end
+End time: 20261209145841
+**********************

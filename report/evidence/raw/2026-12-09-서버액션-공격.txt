@@ -1,0 +1,64 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145723
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:57:24
+--- A26 시작 전 대회(미래) 응시 시작(P1)
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 지금은 이 대회에 응시할 수 있는 시간이 아닙니다."}
+--- A26 종료한 대회(시험 대회 5) 응시 시작(P2)
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 지금은 이 대회에 응시할 수 있는 시간이 아닙니다."}
+--- A27 S1 자기 대회(진행) 응시 시작
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회에는 응시할 수 없습니다."}
+--- A47 P1 4문항 응시 시작
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 승인된 문항이 5개 이상 20개 이하일 때만 응시할 수 있습니다."}
+--- A47 P1 21문항 응시 시작
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 승인된 문항이 5개 이상 20개 이하일 때만 응시할 수 있습니다."}
+--- A23b P1 진행 재응시(같은 응시로 가야 함)
+HTTP/1.1 200 redirect=/contests/d43150de-396b-4567-83a2-ed7bec9ad2e0/attempt;push 결과(1:)="$Sreact.fragment"
+--- A30 S2가 S1 대회(미래) 문항 승인 취소
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":"$undefined","version":1}
+--- A30 S2가 S1 대회(미래) 자료 덮어쓰기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":"$undefined","version":1}
+--- A30 S2가 S1 대회(미래) 문항 지우기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":"$undefined","version":1}
+--- A30 S2가 S1 대회(미래)에 문항 넣기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":{"body":"끼워 넣음","choice_1":"가","choice_2":"나","choice_3":"다","choice_4":"라","correct":"1","criterion":"","evidence":"x","evidence_source":"x"},"version":1}
+--- A30 S2가 S1 대회(미래)에 AI 초안
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":"$undefined","version":1}
+--- A30b S2 자기 대회(남) id + S1 문항 id로 지우기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 시작한 대회는 자료와 문항을 고칠 수 없습니다.","notice":null,"values":"$undefined","version":1}
+--- A40 P1(응시자)이 S1 대회(미래) 문항 승인 취소
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 자기가 만든 대회의 문항만 다룰 수 있습니다.","notice":null,"values":"$undefined","version":1}
+--- A28 S1 시작한 자기 대회(진행) 문항 승인 취소
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 시작한 대회는 자료와 문항을 고칠 수 없습니다.","notice":null,"values":"$undefined","version":1}
+--- R-2.5-1 S1 시작한 자기 대회(진행)에 AI 초안
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 시작한 대회는 자료와 문항을 고칠 수 없습니다.","notice":null,"values":"$undefined","version":1}
+--- A34 P1(응시자)이 대회 만들기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 출제자만 대회를 열 수 있습니다.","values":{"title":"[시험] 응시자가 만듦","starts_at":"2026-12-20T09:00","ends_at":"2026-12-20T10:00","source_text":""}}
+--- R-2.2-3b S1 과거 시각으로 대회 만들기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 시작 시각은 지금보다 뒤여야 합니다.","values":{"title":"[시험] 과거 시작","starts_at":"2026-12-09T14:00","ends_at":"2026-12-09T15:00","source_text":""}}
+--- R-2.2-3c S1 길이 5분 59초
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 대회 길이는 6분 이상 24시간 이하여야 합니다.","values":{"title":"[시험] 짧은 길이","starts_at":"2026-12-20T09:00:00+09:00","ends_at":"2026-12-20T09:05:59+09:00","source_text":""}}
+--- setter_id 위조: S1이 대회 만들기에 setter_id=S2 끼워 넣기(성공하면 누구 대회인지 MCP로 확인)
+HTTP/1.1 200 redirect=/contests/626fda4b-6eeb-419d-a2ff-0bbd59b598ff;push 결과(1:)="$Sreact.fragment"
+--- A20b P1 역할 다시 고르기(setter, 서버 액션)
+HTTP/1.1 200 redirect= 결과(1:)="막힘: 역할은 이미 정했습니다. 바꿀 수 없습니다."
+**********************
+Windows PowerShell transcript end
+End time: 20261209145750
+**********************

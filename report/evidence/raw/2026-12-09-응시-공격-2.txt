@@ -1,0 +1,44 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145305
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:53:05
+--- 정상: P1 짧음 응시 시작
+200 "430fa4bb-9c89-4f5b-9d33-95e2983422df"
+--- 정상: P1 진행 응시 시작
+200 "3d00c4a3-f85b-4f95-8aa2-177cc56c163a"
+--- 정상: P2 진행 응시 시작
+200 "bf88cd47-433b-4721-b815-a291611f16d2"
+--- A27 S1 자기 대회 응시
+400 {"code":"QZ403","details":null,"hint":null,"message":"자기가 만든 대회에는 응시할 수 없습니다."}
+--- A47 P1 4문항
+400 {"code":"QZ409","details":null,"hint":null,"message":"승인된 문항이 5개 이상 20개 이하일 때만 응시할 수 있습니다."}
+--- A47 P1 21문항
+400 {"code":"QZ409","details":null,"hint":null,"message":"승인된 문항이 5개 이상 20개 이하일 때만 응시할 수 있습니다."}
+--- A26 P2 종료한 대회(시험 대회 4)
+200 "2a1e638f-226b-4206-8805-c548f8e149ae"
+--- A24 P2 응시 직접 INSERT
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A25 P2 응시 직접 INSERT(started_at 위조)
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A24b P2가 P1 이름으로 응시 INSERT(player_id 위조)
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT INSERT ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+**********************
+Windows PowerShell transcript end
+End time: 20261209145310
+**********************

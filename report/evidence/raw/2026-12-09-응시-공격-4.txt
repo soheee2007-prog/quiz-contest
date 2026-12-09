@@ -1,0 +1,101 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145412
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:54:12
+--- A12 P2가 남의 응시 목록 읽기
+200 []
+--- A26 시작 전 대회(미래) 응시 시작(P1, 서버 액션, 쿠키 있음)
+HTTP/1.1 500 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:E{"digest":"501892294"}
+--- 정상: P1 답 저장(서버 액션) Q1 위치4(셋)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:null
+--- 정상: P1 답 저장(RPC) Q2 위치1(넷), Q3 위치3, Q4 위치4, Q5 위치3
+204
+204
+204
+204
+--- 정상: P1 이탈 2번(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:1
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:2
+--- A35③ 위치 5(RPC)
+400 {"code":"QZ422","details":null,"hint":null,"message":"선택지 위치가 올바르지 않습니다."}
+--- A35③ 위치 5(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"막힘: 선택지 위치가 올바르지 않습니다."
+--- A35④ 응시에 없는 문항(미래 대회 문항, RPC)
+200 [{"id":"fba3d6de-f332-4f34-ac3d-7174bbcaad1a"}]
+400 {"code":"QZ404","details":null,"hint":null,"message":"이 응시에 나온 문항이 아닙니다."}
+--- A35④ 응시에 없는 문항(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"막힘: 이 응시에 나온 문항이 아닙니다."
+--- A35⑤ P2가 P1 응시에 답 저장(RPC)
+400 {"code":"QZ403","details":null,"hint":null,"message":"본인 응시가 아닙니다."}
+--- A19 P2가 P1 응시에 이탈 기록(RPC)
+400 {"code":"QZ403","details":null,"hint":null,"message":"본인 응시가 아닙니다."}
+--- A18 P1 이탈 횟수 0으로
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A18 P1 이탈 횟수 100으로
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A36 답안 직접 INSERT
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.qz_responses TO authenticated;","message":"permission denied for table qz_responses"}
+--- A36 답안 직접 PATCH
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.qz_responses TO authenticated;","message":"permission denied for table qz_responses"}
+--- A49 섞은 순서 PATCH
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.qz_attempt_items TO authenticated;","message":"permission denied for table qz_attempt_items"}
+--- A23 응시 지우기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT DELETE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A23 다시 시작(같은 id여야 함)
+200 "3d00c4a3-f85b-4f95-8aa2-177cc56c163a"
+--- A15b 제출 전 점수 직접 쓰기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A16b 제출 전 started_at 늦추기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A38 제출 함수에 점수, 시각 인자
+404 {"code":"PGRST202","details":"Searched for the function public.qz_submit_attempt with parameters attempt_id, score, submitted_at or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hint":"Perhaps you meant to call the function public.qz_submit_attempt(attempt_id)","message":"Could not find the function public.qz_submit_attempt(attempt_id, score, submitted_at) in the schema cache"}
+--- 정상: P1 제출(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"제출: 5점"
+--- A37 두 번째 제출(RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"이미 냈음"}
+--- A37 두 번째 제출(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"막힘: 이미 냈음"
+--- A35① 제출 뒤 답 저장(RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"이미 냈음"}
+--- A35① 제출 뒤 답 저장(서버 액션)
+HTTP/1.1 200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:"막힘: 이미 냈음"
+--- A19b 제출 뒤 자기 이탈 기록(RPC)
+400 {"code":"QZ409","details":null,"hint":null,"message":"이미 냈음"}
+--- A15 제출 뒤 점수 20으로
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A15c 제출 뒤 submitted_at 앞당기기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_attempts TO authenticated;","message":"permission denied for table qz_attempts"}
+--- A09 공개 전 내 결과(P1)
+200 {"rows": [{"body": "숫자 3을(를) 한글로 쓰면?", "position": 1, "my_choice_text": "셋"}, {"body": "숫자 4을(를) 한글로 쓰면?", "position": 2, "my_choice_text": "넷"}, {"body": "숫자 5을(를) 한글로 쓰면?", "position": 3, "my_choice_text": "다섯"}, {"body": "숫자 1을(를) 한글로 쓰면?", "position": 4, "my_choice_text": "하나"}, {"body": "숫자 2을(를) 한글로 쓰면?", "position": 5, "my_choice_text": "둘"}], "score": 5, "is_late": false, "revealed": false, "elapsed_seconds": 82}
+  'correct' 나온 횟수: 0
+  'is_correct' 나온 횟수: 0
+  '정답' 나온 횟수: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261209145433
+**********************

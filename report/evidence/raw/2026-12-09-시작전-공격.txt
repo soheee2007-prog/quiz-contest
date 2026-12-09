@@ -1,0 +1,40 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145020
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:50:20
+--- A26 시작 전 대회 응시 시작(P1, RPC)
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (400) Bad Request."
+400
+--- A26 시작 전 대회 응시 시작(P1, 서버 액션 startAttempt)
+200 redirect= 0:{"a":"$@1","q":"","i":false,"b":"JpJ6jLsY7X6zjJzJFOlrC"}
+1:{"message":"막힘: 로그인이 필요합니다."}
+--- A07 시작 전 문항 읽기(P1)
+200 []
+--- A07b 리소스 포함 읽기(P1)
+200 [{"id":"d43150de-396b-4567-83a2-ed7bec9ad2e0","qz_questions":[],"qz_contest_sources":null}]
+--- A02 자료 읽기(P1)
+200 []
+--- A02 남의 자료 읽기(S2)
+200 []
+--- A01 남의 대회 정답 읽기(S2)
+200 []
+**********************
+Windows PowerShell transcript end
+End time: 20261209145024
+**********************

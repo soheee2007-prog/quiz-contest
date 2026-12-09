@@ -1,0 +1,78 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209145815
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 14:58:15
+--- A28 시작한 대회 문항 정답 바꾸기
+200 []
+--- A28 시작한 대회 문항 승인 취소
+200 []
+--- A28 시작한 대회에 문항 넣기
+400 {"code":"P0001","details":null,"hint":null,"message":"T7: 시작한 대회에는 문항을 넣을 수 없습니다."}
+--- A28 시작한 대회 문항 지우기
+200 []
+--- A29 시작한 대회 종료 시각 늘리기
+200 []
+--- A29 시작한 대회 지우기
+200 []
+--- A29c 시작한 대회 자료 바꾸기
+200 []
+--- A29b 미래 대회 시작을 과거로
+400 {"code":"P0001","details":null,"hint":null,"message":"T5: 시작 시각은 지금보다 뒤여야 합니다."}
+--- 미래 대회 setter_id를 S2로 넘기기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT UPDATE ON public.qz_contests TO authenticated;","message":"permission denied for table qz_contests"}
+--- A30 S2가 S1 문항 본문 바꾸기
+200 []
+--- A30 S2가 S1 대회에 문항 넣기
+403 {"code":"42501","details":null,"hint":null,"message":"new row violates row-level security policy for table \"qz_questions\""}
+--- A30 S2가 S1 대회 자료 바꾸기
+200 []
+--- A30 S2가 S1 대회 지우기
+200 []
+--- A34 P1이 REST로 대회 만들기
+400 {"code":"P0001","details":null,"hint":null,"message":"T4: 출제자만 대회를 열 수 있습니다."}
+--- setter_id 위조(REST): S1이 setter_id=S2로 대회 만들기
+403 {"code":"42501","details":null,"hint":null,"message":"new row violates row-level security policy for table \"qz_contests\""}
+--- A31 approved=true로 문항 넣기
+400 {"code":"23502","details":null,"hint":null,"message":"null value in column \"origin\" of relation \"qz_questions\" violates not-null constraint"}
+--- A13 S2가 S1 대회 응시 목록
+400 {"code":"QZ403","details":null,"hint":null,"message":"그 대회의 출제자만 응시 목록을 볼 수 있습니다."}
+--- R-2.2-8d S1 자기 대회 응시 목록(정상, 이메일 없어야 함)
+200 [{"display_name":"시험응시자A","started_at":"2026-12-09T05:53:07.163156+00:00","submitted":true,"is_late":false,"score":5,"leave_count":2}, 
+ {"display_name":"시험응시자B","started_at":"2026-12-09T05:53:07.394891+00:00","submitted":false,"is_late":null,"score":null,"leave_count":0}]
+  '@' 나온 횟수: 0
+--- A13b P1이 응시 목록
+400 {"code":"QZ403","details":null,"hint":null,"message":"그 대회의 출제자만 응시 목록을 볼 수 있습니다."}
+--- A14 S1이 자기 대회 응시자 답안 읽기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.qz_responses TO authenticated;","message":"permission denied for table qz_responses"}
+--- A20 P1 역할 setter로
+200 []
+--- A20 P1 역할 null로
+200 []
+--- A22 P1이 P2 표시 이름 바꾸기
+200 []
+--- A22 P1 자기 프로필 지우기
+403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT DELETE ON public.qz_profiles TO authenticated;","message":"permission denied for table qz_profiles"}
+--- A03 P1이 남의 프로필 읽기(이메일 열 여부)
+200 [{"user_id":"726348e4-1364-44f2-9319-3698003b2388","display_name":"시험응시자A","role":"player","created_at":"2026-12-08T05:23:49.89831+00:00"}]
+--- S7 S2(출제자)가 S1 대회(진행)에 응시
+200 "1401f877-6b3f-44a1-8e5e-6968da842f90"
+**********************
+Windows PowerShell transcript end
+End time: 20261209145825
+**********************

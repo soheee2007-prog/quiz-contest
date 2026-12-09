@@ -1,0 +1,26 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209144344
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+오픈라우터 키 길이(값은 출력 안 함): 73
+git 이력 전체에 실제 오픈라우터 키 값이 나온 횟수: 0
+배포 앱 HTML과 JS에 실제 오픈라우터 키 값이 나온 횟수: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261209144351
+**********************

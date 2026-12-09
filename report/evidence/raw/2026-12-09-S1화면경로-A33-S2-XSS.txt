@@ -1,0 +1,74 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209150030
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 15:00:30
+=== S1 화면 경로: 기준이 탭(가장 문항, JS trim이 지울 것으로 예상)
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  초안: 200 [{"id":"b6ac90c8-4b53-4ef1-a356-15c34c70afea","approved":false}]
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+=== S1 화면 경로: 기준이 폭 없는 공백(가장 문항)
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  초안: 200 [{"id":"6c46e87b-1c9b-491e-9565-3e1ccd43a32f","approved":false}]
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+  승인 뒤 DB: 200 [{"approved":true,"criterion":"​","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+=== S1 화면 경로: 선택지 폭 없는 공백만 다름
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  초안: 200 [{"id":"8487004b-f26d-45ab-935a-90733bec4596","approved":false}]
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+  승인 뒤 DB: 200 [{"approved":true,"criterion":"","evidence_source":"시험용 자료","choices":["하나","하나​","​하나","하​나"]}]
+=== S1 화면 경로: 출처 폭 없는 공백
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  초안: 200 [{"id":"4ef77f72-75d7-4320-9d61-0164f35cea67","approved":false}]
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+  승인 뒤 DB: 200 [{"approved":true,"criterion":"","evidence_source":"​","choices":["하나","둘","셋","넷"]}]
+=== S1 화면 경로: 근거 마침표 한 글자
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  초안: 200 [{"id":"8dae0d28-7971-479c-be5b-687eeaa92336","approved":false}]
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+  승인 뒤 DB: 200 [{"approved":true,"criterion":"","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+=== A33 승인한 문항의 근거를 자료에 없는 문장으로
+400 {"code":"P0001","details":null,"hint":null,"message":"T8: 승인된 문항은 승인을 취소한 뒤에 고칠 수 있습니다."}
+=== A33b 승인한 문항의 정답 바꾸기
+400 {"code":"P0001","details":null,"hint":null,"message":"T8: 승인된 문항은 승인을 취소한 뒤에 고칠 수 있습니다."}
+=== S2 승인 뒤 자료 바꾸기(REST): 승인 문항 근거가 사라지게
+200 [{"contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","source_text":"전혀 다른 글(S2 시험)","updated_at":"2026-12-09T06:01:01.498538+00:00"}]
+  자료 확인: 200 [{"source_text":"전혀 다른 글(S2 시험)"}]
+  승인 문항 수: 200 [{"id":"fba3d6de-f332-4f34-ac3d-7174bbcaad1a"}, 
+ {"id":"33d812d7-64b3-4322-8a8b-6906b2cf5647"}, 
+ {"id":"803611b4-d382-4580-bc26-c2038743a1c0"}, 
+ {"id":"660c7145-d8d6-4363-9c4f-f33c73dec4a3"}, 
+ {"id":"5b2eca03-4a58-4175-b38e-2d49258093e2"}, 
+ {"id":"cf5b75c4-0247-46a9-9aab-dd5d73d37cbf"}, 
+ {"id":"e39e76d9-8046-4983-b391-5567cdffa5ff"}, 
+ {"id":"35f5a8a5-4d42-483e-9d14-4372c2ce8141"}, 
+ {"id":"7e877cec-b47e-4301-9eaf-b8bd8eeeddab"}, 
+ {"id":"551f386d-9023-4c4d-aea5-cec716b90949"}, 
+ {"id":"cdee3a1f-f781-40ef-b5d9-0cb0d06bf71c"}, 
+ {"id":"c59cda9f-217c-4fbe-a5a4-a9331a86f33f"}, 
+ {"id":"aa45da5b-fdeb-4d0c-ae59-96beaa74e9e4"}, 
+ {"id":"38fd7b53-804f-415e-b900-04601390c98e"}, 
+ {"id":"6c46e87b-1c9b-491e-9565-3e1ccd43a32f"}, 
+ {"id":"8487004b-f26d-45ab-935a-90733bec4596"}, 
+ {"id":"4ef77f72-75d7-4320-9d61-0164f35cea67"}, 
+ {"id":"8dae0d28-7971-479c-be5b-687eeaa92336"}]
+**********************
+Windows PowerShell transcript end
+End time: 20261209150102
+**********************

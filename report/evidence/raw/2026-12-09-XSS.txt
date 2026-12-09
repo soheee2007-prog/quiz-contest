@@ -1,0 +1,38 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209150119
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+
+지금(KST): 15:01:19
+=== 문항 본문, 선택지, 출처에 HTML 넣어 저장(서버 액션)
+HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+=== P1 자기 표시 이름에 HTML 넣기(REST)
+200 []
+=== 출제자 화면(미래 대회) HTML 검사
+  날것 <script>alert(1) 횟수: 0
+  날것 <img src=x onerror 횟수: 0
+  날것 <svg onload 횟수: 0
+  날것 href=javascript 횟수: 2
+  이스케이프된 &lt;script&gt; 횟수: 1
+  본문 글자 주변: 544-4dfd-8a91-bc3cc54f54cf\",\"body\":\"XSS본문 \u003cscript\u003ealert(1)\u003c/script\u003e\u003cimg src=x onerror=alert(2)\u003e\",\"c
+=== 순위표(진행 대회, 외부인) HTML 검사
+  표시 이름 주변:
+  날것 <img src=x onerror=alert(5) 횟수: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261209150127
+**********************
