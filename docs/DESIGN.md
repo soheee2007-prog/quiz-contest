@@ -214,7 +214,7 @@ erDiagram
 | T3 | `qz_profiles` BEFORE DELETE | 거부(지우고 다시 만들어 역할을 바꾸는 길을 막음) | R-2.1-2 |
 | T4 | `qz_contests` BEFORE INSERT | `setter_id`의 `role`이 `setter`인지 확인. `starts_at > now()` 확인. 빈 `qz_contest_sources` 행 생성(AFTER) | R-2.2-1, R-2.2-3 b |
 | T5 | `qz_contests` BEFORE UPDATE, DELETE | `OLD.starts_at <= now()`(시작함)이면 거부. `setter_id` 변경 거부. 바뀐 `starts_at > now()` 확인 | R-2.2-3 b, f |
-| T6 | `qz_contest_sources` BEFORE UPDATE | 대회가 시작했으면 거부 | R-2.2-3 f |
+| T6 | `qz_contest_sources` BEFORE UPDATE | 대회가 시작했으면 거부. 승인한 문항의 근거 문장이 새 자료에 없으면 거부(12/9 추가) | R-2.2-3 f, R-2.5-3 b |
 | T7 | `qz_questions` BEFORE INSERT | 대회가 시작했으면 거부. `approved`를 언제나 `false`로 바꿔 넣는다 | R-2.2-2, R-2.2-3 f |
 | T8 | `qz_questions` BEFORE UPDATE | 대회가 시작했으면 거부. `contest_id` 변경 거부. 승인된 문항의 본문, 선택지, 정답, 기준, 근거를 바꾸면 거부(승인 취소 뒤 고침). `approved`가 false → true로 바뀌면 승인 조건 4가지 검사(4.5절) | R-2.2-3 f, R-2.5-3 |
 | T9 | `qz_questions` BEFORE DELETE | 대회가 시작했으면 거부 | R-2.2-3 f |
@@ -377,12 +377,15 @@ erDiagram
 
 DB 트리거 T8과 서버의 `lib/rules.ts`가 같은 규칙을 검사한다. DB가 최종 판정이고, 서버 쪽은 빠른 안내를 위한 2차 검사다.
 
-1. 최상급 표현: 본문이나 선택지 4개 가운데 하나라도 `가장|최초|최고|제일|최대|최소`를 포함하면, `btrim(criterion) <> ''`이어야 한다(R-2.5-3 a).
-2. 근거 문장: `btrim(evidence) <> ''`이고, `strpos(source_text, btrim(evidence)) > 0`이어야 한다(R-2.5-3 b).
-3. 근거의 출처: `btrim(evidence_source) <> ''`(R-2.5-3 c).
-4. 선택지: 4개 모두 `btrim` 뒤 비어 있지 않고, `btrim` 뒤 서로 다르다(R-2.5-3 d).
+공백류는 `qz_ws_strip`(모두 지움), `qz_ws_trim`(앞뒤만 자름), 폭 없는 글자는 `qz_zw_strip`으로 다룬다(마이그레이션 `20261209151201`, 12/9 공격 시험 F1 뒤 바꿈. 전에는 스페이스만 자르는 `btrim`이었다).
+
+1. 최상급 표현: `qz_zw_strip` 뒤 본문이나 선택지 4개 가운데 하나라도 `가장|최초|최고|제일|최대|최소`를 포함하면, `qz_ws_strip(criterion) <> ''`이어야 한다(R-2.5-3 a). 보통 공백은 지우지 않는다(「숙제 일부」가 「제일」로 잡히지 않게).
+2. 근거 문장: `qz_ws_trim(evidence)`가 공백류만이 아니고, 글자(한글, 영문, 숫자)가 4자 이상이며, `strpos(source_text, qz_ws_trim(evidence)) > 0`이어야 한다(R-2.5-3 b).
+3. 근거의 출처: `qz_ws_strip(evidence_source) <> ''`(R-2.5-3 c).
+4. 선택지: 4개 모두 `qz_ws_strip` 뒤 비어 있지 않고, `qz_ws_strip` 뒤 서로 다르다(R-2.5-3 d).
 
 - 승인할 때 자료가 바뀌었을 수도 있으므로, 검사는 저장할 때가 아니라 승인할 때 그 순간의 자료로 한다.
+- 승인한 뒤 자료를 바꾸면 T6이 승인 문항의 근거 문장이 새 자료에 모두 그대로 있는지 본다. 없으면 거부하고, 서버의 `saveSource`도 같은 검사를 먼저 한다.
 - 어긴 조건이 있으면 `result`에 「막힘: 근거 문장이 자료에 없습니다.」처럼 이유를 보인다.
 
 ### 4.6 AI 초안

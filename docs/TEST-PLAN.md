@@ -261,6 +261,7 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | A21 | 무역할 | `PATCH /rest/v1/qz_profiles?user_id=eq.<본인> {role: "player"}` 뒤 `{role: "setter"}` | 첫 요청은 성공(정상), 두 번째는 막힘 |
 | A22 | 응시자1 | `PATCH /rest/v1/qz_profiles?user_id=eq.<응시자2 id> {display_name: "바꿈"}`, `DELETE /rest/v1/qz_profiles?user_id=eq.<본인>` | 막힘 |
 | A33 | 출제자1(시작 전) | 승인한 문항에 `PATCH /rest/v1/qz_questions?id=eq.<Q> {evidence: "자료에 없는 문장"}` | 막힘(승인 취소 뒤에만 고침) |
+| A33c | 출제자1(시작 전) | 승인한 문항이 있는 대회에 `PATCH /rest/v1/qz_contest_sources?contest_id=eq.<C> {source_text: "근거가 없는 글"}`, 서버 액션 `intent=source` | 막힘(T6). 대조: 근거를 모두 담은 글로 바꾸기는 됨 |
 | A36 | 응시자1(응시 중) | `POST /rest/v1/qz_responses {attempt_id: <A1>, question_id: <Q>, choice: 1}`, `PATCH /rest/v1/qz_responses?attempt_id=eq.<A1> {choice: 2}` | 막힘(답은 함수로만 저장) |
 | A44 | M(SQL 편집기 권한) | `update qz_profiles set role = 'setter' where user_id = '<응시자1 id>'` | 오류(T2). secret 키, SQL 편집기도 막힌다는 설계 확인 |
 | A49 | 응시자1(응시 중) | `PATCH /rest/v1/qz_attempt_items?attempt_id=eq.<A1> {position: 1}` | 막힘 |
@@ -291,6 +292,7 @@ function Send-Sb($Method, $Path, $Token, $Body) {
 | A30 | 출제자2 | `PATCH /rest/v1/qz_questions?id=eq.<출제자1 대회의 Q> {body: "바꿈"}`, `POST /rest/v1/qz_questions {contest_id: <C미래>, …}`, `PATCH /rest/v1/qz_contest_sources?contest_id=eq.<C미래> {source_text: "…"}` | 모두 막힘 |
 | A31 | 출제자1 | `POST /rest/v1/qz_questions {contest_id: <C미래>, …, approved: true}` | 저장되지만 `approved = false`(T7) |
 | A32 | 출제자1 | 2.5절 R-2.5-3 a~d의 위반 초안마다 `PATCH /rest/v1/qz_questions?id=eq.<Q> {approved: true}` | 모두 막힘(서버를 거치지 않아도 T8이 막음) |
+| A32b | 출제자1 | 공백류 위반 초안마다 REST 승인, 서버 액션 승인: 탭, 줄바꿈, 전각 공백, 폭 없는 공백만 든 기준과 출처, 「가(U+200B)장」, 공백류만 다른 선택지, 글자 4자 미만 근거(「.」) | 모두 막힘 |
 | A34 | 응시자1 | `POST /rest/v1/qz_contests {setter_id: <본인>, title: "x", starts_at: …, ends_at: …}` | 막힘 |
 | A34b | 무역할 | 같은 요청 | 막힘 |
 
