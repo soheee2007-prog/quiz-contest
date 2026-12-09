@@ -97,8 +97,29 @@
   (줄임: 기준 줄바꿈, 기준 폭 없는 공백, 「가​장」, 출처 전각 공백, 출처 폭 없는 공백, 선택지 폭 없는 공백)
   ```
 
-- 다. 고친 증거:
-- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32. 결과 표 `report/evidence/2026-12-09-공격시험-결과.md` F1, 리뷰어 지적 S1
+- 다. 고친 증거: 커밋 `1866674`(마이그레이션 `20261209151201_qz_approval_whitespace.sql`). 커밋한 뒤 적용했고, 파일 md5 `0d6fc27337fe9816fef16306aa34f564`가 DB의 `supabase_migrations.schema_migrations` 문장 md5와 같았다(함수 본문 5개도 같음). 같은 공격을 다시 보낸 결과는 `report/evidence/raw/2026-12-09-F1-F4-재공격.txt`(첫 줄 `29e8364`, 배포판 `build-sha` 29e8364, 2026-12-09 15:22~15:23 KST)에 있다. 위반 10건이 모두 막혔고, 정상 대조 2건은 승인됐다.
+
+  ```
+  --- a 기준이 탭 하나(가장)
+    REST 승인: 400 {"code":"P0001",…,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+  --- d 「가<U+200B>장」, 기준 비움
+    REST 승인: 400 {…"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+  --- e 출처가 전각 공백
+    REST 승인: 400 {…"message":"T8: 근거의 출처를 적어야 합니다."}
+  --- g 근거가 마침표 한 글자
+    REST 승인: 400 {…"message":"T8: 근거 문장은 글자(한글, 영문, 숫자)가 4자 이상이어야 합니다."}
+  --- i 선택지가 폭 없는 공백만 다름
+    REST 승인: 400 {…"message":"T8: 선택지 4개는 비어 있지 않고 서로 달라야 합니다."}
+  (줄임: b, c, f, h, j도 400 T8)
+  --- k 대조: 정상 문항
+    REST 승인: 200 [{…"approved":true,…}]
+  --- l 대조: 가장 + 판단 기준, 근거 앞뒤에 탭
+    REST 승인: 200 [{…"approved":true,"criterion":"숫자 크기(자연수) 기준","evidence":"	숫자 1은(는) 하나이다.
+",…}]
+  ```
+
+  Supabase MCP(15:23 KST)에서 위반 초안은 모두 `approved: false`, 대조 문항 k, l만 `approved: true`였다. 고치기 전에 승인된 문항(「[시험] 공격시험-미래」의 공백류 문항)은 증거로 남기려고 승인을 취소하지 않았다.
+- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32, A32b. 결과 표 `report/evidence/2026-12-09-공격시험-결과.md` F1, 리뷰어 지적 S1
 
 ## 사례 5. 서버 2차 검사(`lib/rules.ts`)도 T8과 똑같이 스페이스만 잘라, 화면 경로로도 같은 문항이 승인됨
 
@@ -114,8 +135,20 @@
   (줄임: 나머지 3건도 "승인했습니다.")
   ```
 
-- 다. 고친 증거:
-- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32(서버 액션). 결과 표 F2
+- 다. 고친 증거: 커밋 `29e8364`(`lib/rules.ts`를 T8과 같은 공백류, 폭 없는 글자, 근거 4자 규칙으로 고침). 같은 공격을 다시 보낸 결과는 `report/evidence/raw/2026-12-09-F1-F4-재공격.txt`(첫 줄 `29e8364`, 배포판 `build-sha` 29e8364, 2026-12-09 15:22~15:23 KST)에 있다. 위반 5건은 서버 2차 검사에서 「막힘」이 됐고, 정상 대조는 승인됐다.
+
+  ```
+  --- m 기준이 폭 없는 공백(가장)
+    승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.",…}
+    승인 뒤 DB: 200 [{"approved":false,"criterion":"<U+200B>",…}]
+  --- p 근거가 마침표 한 글자
+    승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거 문장은 글자(한글, 영문, 숫자)가 4자 이상이어야 합니다.",…}
+  (줄임: n 선택지, o 출처, q 「가<U+200B>장」도 「막힘」, 승인 뒤 DB approved:false)
+  --- r 대조: 정상 문항
+    승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+    승인 뒤 DB: 200 [{"approved":true,…}]
+  ```
+- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32, A32b(서버 액션). 결과 표 F2
 
 ## 사례 6. 승인한 문항이 있는 대회의 자료를 바꿀 수 있어, 근거가 자료에 없는 승인 문항이 남음
 
@@ -130,8 +163,21 @@
     승인 문항 수: 200 [{"id":"fba3d6de-…"}, … 18개]
   ```
 
-- 다. 고친 증거:
-- 관련 규칙과 시험: R-2.5-3 b, TEST-PLAN A33(승인 뒤 바꾸기). 결과 표 F3, 리뷰어 지적 S2
+- 다. 고친 증거: 커밋 `1866674`(T6: 승인 문항의 근거 문장이 새 자료에 모두 있을 때만 허용), 커밋 `29e8364`(서버 `saveSource`의 같은 검사). 같은 공격을 다시 보낸 결과는 `report/evidence/raw/2026-12-09-F1-F4-재공격.txt`(첫 줄 `29e8364`, 배포판 `build-sha` 29e8364, 2026-12-09 15:22~15:23 KST)에 있다.
+
+  ```
+  --- F3 공격(REST): 근거가 없는 글로 바꾸기
+  400 {"code":"P0001",…,"message":"T6: 승인한 문항의 근거 문장이 새 자료에 없습니다. 그 문항의 승인을 취소한 뒤 자료를 고쳐 주세요."}
+  --- F3 공격(서버 액션 intent=source): 근거가 없는 글로 바꾸기
+  HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 승인한 문항의 근거 문장이 새 자료에 없습니다. 그 문항의 승인을 취소한 뒤 자료를 고쳐 주세요.",…}
+  --- F3 대조(REST): 근거를 모두 담은 글(원래 자료 + 덧붙인 문장)로 바꾸기
+  200 [{"contest_id":"d92b03f6-…","source_text":"숫자 1은(는) 하나이다. … (줄임)
+  --- F3 대조(서버 액션): 근거를 모두 담은 글로 바꾸기
+  HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"자료를 저장했습니다.","version":1}
+  ```
+
+  Supabase MCP(15:23:22 KST)로 본 「[시험] 공격시험-미래」는 승인 문항이 21개이고, 근거가 자료에 없는 승인 문항은 0개였다.
+- 관련 규칙과 시험: R-2.5-3 b, TEST-PLAN A33, A33c. 결과 표 F3, 리뷰어 지적 S2
 
 ## 사례 7. 보안 응답 헤더가 없어 다른 사이트가 앱을 iframe에 넣을 수 있음(클릭재킹)
 
@@ -152,5 +198,19 @@
   ```
 
   Playwright MCP로 다른 출처(example.com) 안에 iframe을 넣은 결과는 `{"iframe_그려짐":true,"iframe_안_build_sha":"a433e2f","iframe_안_로그인됨":0,"iframe_안_승인취소단추등":0}`였다. 쿠키가 SameSite=Lax라 iframe 안은 로그아웃 상태였으므로 영향은 낮다.
-- 다. 고친 증거:
+- 다. 고친 증거: 커밋 `29e8364`(`next.config.ts`의 `headers()`). 배포판에 같은 명령을 보낸 결과는 `report/evidence/raw/2026-12-09-F1-F4-재공격.txt`(첫 줄 `29e8364`, 배포판 `build-sha` 29e8364, 2026-12-09 15:22~15:23 KST)에 있다.
+
+  ```
+  === F4 보안 헤더: curl.exe -sS -D - -o NUL https://quiz-contest-chi.vercel.app/
+  HTTP/1.1 200 OK
+  (줄임)
+  Content-Security-Policy: frame-ancestors 'none'
+  (줄임)
+  Referrer-Policy: strict-origin-when-cross-origin
+  (줄임)
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  ```
+
+  Playwright MCP로 example.com 안에 iframe을 다시 넣은 결과(이 세션, 2026-12-09 15:19:32 KST)는 `{"iframe_url":"chrome-error://chromewebdata/","iframe_안_build_sha":"찾지 못함: …Timeout…","콘솔오류":["Refused to frame 'https://quiz-contest-chi.vercel.app/' because an ancestor violates the following Content Security Policy directive: \"frame-ancestors 'none'\"."]}`였다.
 - 관련 규칙과 시험: 공고 3.1.1항(보안 수칙). 결과 표 F4, 리뷰어 지적 S4

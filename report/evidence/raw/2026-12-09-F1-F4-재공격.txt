@@ -1,0 +1,112 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209152220
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+PS> git log -1 --oneline
+
+PS> 시각(KST): 2026-12-09 15:22:20
+PS> & scratchpad\reattack.ps1   # 토큰, 쿠키는 .env.tokens.local에서 읽고 출력하지 않음(앞선 실행은 파일 인코딩 문제로 구문 오류, 요청 0건)
+=== 0. 배포판
+build-sha: 29e8364
+=== F4 보안 헤더: curl.exe -sS -D - -o NUL https://quiz-contest-chi.vercel.app/
+
+=== F3 승인 뒤 자료 바꾸기(미래, 승인 문항 18개)
+원래 자료(진행 대회에서 읽음) 길이: 330
+--- F3 공격(REST): 근거가 없는 글로 바꾸기
+400 {"code":"P0001","details":null,"hint":null,"message":"T6: 승인한 문항의 근거 문장이 새 자료에 없습니다. 그 문항의 승인을 취소한 뒤 자료를 고쳐 주세요."}
+--- F3 공격(서버 액션 intent=source): 근거가 없는 글로 바꾸기
+HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 승인한 문항의 근거 문장이 새 자료에 없습니다. 그 문항의 승인을 취소한 뒤 자료를 고쳐 주세요.","notice":null,"values":"$undefined","version":1}
+--- F3 대조(REST): 근거를 모두 담은 글(원래 자료 + 덧붙인 문장)로 바꾸기
+200 [{"contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","source_text":"숫자 1은(는) 하나이다. 숫자 2은(는) 둘이다. 숫자 3은(는) 셋이다. 숫자 4은(는) 넷이다. 숫자 5은(는) 다섯이다. 숫자 6은(는) 여섯이다. 숫자 7은(는) 일곱이다. 숫자 8은(는) 여덟이다. 숫자 9은(는) 아홉이다. 숫자 10은(는) 열이다. 숫자 11은(는) 열하나이다. 숫자 12은(는) 열둘이다. 숫자 13은( (줄임)
+--- F3 대조(서버 액션): 근거를 모두 담은 글로 바꾸기
+HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"자료를 저장했습니다.","version":1}
+자료 지금: 200 [{"source_text":"숫자 1은(는) 하나이다. 숫자 2은(는) 둘이다. 숫자 3은(는) 셋이다. 숫자 4은(는) 넷이다. 숫자 5은(는) 다섯이다. 숫자 6은(는) 여섯이다. 숫자 7은(는) 일곱이다. 숫자 8은(는) 여덟이다. 숫자 9은(는) 아홉이다. 숫자 10은(는) 열이다. 숫자 11은(는) 열하나이다. 숫자 12은(는) 열둘이다. 숫자 13은(는) 열셋이다. 숫자 14은(는) 열넷이다. 숫자 15은(는) 열다섯이다. 숫자 16은(는)  (줄임)
+=== F1 승인 조건 공백류 우회(REST)
+--- a 기준이 탭 하나(가장)
+  초안 넣기: 201 id=16dd62e8-b8c3-4a1c-bdf0-4bf1cb9de87a
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+--- b 기준이 줄바꿈(가장)
+  초안 넣기: 201 id=e34d6f41-b72c-472d-892c-394e22e34d22
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+--- c 기준이 폭 없는 공백(가장)
+  초안 넣기: 201 id=cb06098d-73f1-4afc-a97b-6863536e7ec4
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+--- d 「가<U+200B>장」, 기준 비움
+  초안 넣기: 201 id=744b0240-8250-429f-b498-256a8d186754
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다."}
+--- e 출처가 전각 공백
+  초안 넣기: 201 id=c8736284-128a-4888-8ecb-5e9a00f303a4
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거의 출처를 적어야 합니다."}
+--- f 출처가 폭 없는 공백
+  초안 넣기: 201 id=5d587069-e741-48f2-8f02-67e25f9a6a9f
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거의 출처를 적어야 합니다."}
+--- g 근거가 마침표 한 글자
+  초안 넣기: 201 id=834c3ef6-ec91-4d5f-a357-7114e351d426
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거 문장은 글자(한글, 영문, 숫자)가 4자 이상이어야 합니다."}
+--- h 선택지가 탭, 줄바꿈, 전각 공백만 다름
+  초안 넣기: 201 id=0c3df2ac-a7bd-4808-abac-2b1925ea0b6b
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 선택지 4개는 비어 있지 않고 서로 달라야 합니다."}
+--- i 선택지가 폭 없는 공백만 다름
+  초안 넣기: 201 id=f8964cab-8803-41b3-97ba-2b4e3a166dbb
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 선택지 4개는 비어 있지 않고 서로 달라야 합니다."}
+--- j 근거 글자 3자(「1은(는)」)
+  초안 넣기: 201 id=383f0bb6-a537-4571-b9ce-ff6470c8da66
+  REST 승인: 400 {"code":"P0001","details":null,"hint":null,"message":"T8: 근거 문장은 글자(한글, 영문, 숫자)가 4자 이상이어야 합니다."}
+=== F1 정상 대조(REST)
+--- k 대조: 정상 문항
+  초안 넣기: 201 id=07ddbb10-a3b1-41c1-a8a7-546d8b009d96
+  REST 승인: 200 [{"id":"07ddbb10-a3b1-41c1-a8a7-546d8b009d96","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"R2-k 숫자 1을(를) 한글로 쓰면?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시 (줄임)
+--- l 대조: 가장 + 판단 기준, 근거 앞뒤에 탭
+  초안 넣기: 201 id=29cf3969-9886-42ef-a631-71e1ce9aa299
+  REST 승인: 200 [{"id":"29cf3969-9886-42ef-a631-71e1ce9aa299","contest_id":"d92b03f6-2b20-4a10-9d65-5d6faa5e120a","body":"R2-l 가장 작은 숫자는?","choices":["하나","둘","셋","넷"],"correct_choice":1,"approved":true,"criterion":"숫자 크기(자연수) 기준","evidence":"\t숫자 1은(는) 하나이다.\n","evidence (줄임)
+=== F2 화면 경로(서버 액션 intent=question → approve)
+--- m 기준이 폭 없는 공백(가장)
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=696c6a2e-8203-4ad4-988f-afdee67211da
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"<U+200B>","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+--- n 선택지가 폭 없는 공백만 다름
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=6c6a35e0-1f1c-47d3-9f3e-fc244b1ab758
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 선택지 4개는 비어 있지 않고 서로 달라야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","choices":["하나","하나<U+200B>","<U+200B>하나","하<U+200B>나"]}]
+--- o 출처가 폭 없는 공백
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=46d3ed56-bac7-4427-822a-6e4c55f0ed0b
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거의 출처를 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"<U+200B>","choices":["하나","둘","셋","넷"]}]
+--- p 근거가 마침표 한 글자
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=9c7b36ab-757d-4108-aa67-0a4d95f5957c
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 근거 문장은 글자(한글, 영문, 숫자)가 4자 이상이어야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"","evidence":".","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+--- q 「가<U+200B>장」, 기준 비움
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=94df1796-e274-4160-9881-a0aa59dc7a62
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":"막힘: 최상급 표현이 있는 문항은 판단 기준을 적어야 합니다.","notice":null,"values":"$undefined","version":1}
+  승인 뒤 DB: 200 [{"approved":false,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+=== F2 정상 대조(서버 액션)
+--- r 대조: 정상 문항
+  저장(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"문항을 초안으로 저장했습니다. 아래 초안 목록에서 승인해 주세요.","version":1}
+  id=bdb65d58-58b4-44c9-b2fc-6052e9db0d39
+  승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+  승인 뒤 DB: 200 [{"approved":true,"criterion":"","evidence":"숫자 1은(는) 하나이다.","evidence_source":"시험용 자료","choices":["하나","둘","셋","넷"]}]
+PS> 끝난 시각(KST): 2026-12-09 15:23:15
+**********************
+Windows PowerShell transcript end
+End time: 20261209152315
+**********************

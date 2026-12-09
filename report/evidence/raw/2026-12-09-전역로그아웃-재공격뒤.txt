@@ -1,0 +1,44 @@
+**********************
+Windows PowerShell transcript start
+Start time: 20261209152330
+Username: <가림>
+RunAs User: <가림>
+Configuration Name: <가림>
+Machine: <가림>
+Host Application: <가림>
+Process ID: <가림>
+PSVersion: <가림>
+PSEdition: <가림>
+PSCompatibleVersions: <가림>
+BuildVersion: <가림>
+CLRVersion: <가림>
+WSManStackVersion: <가림>
+PSRemotingProtocolVersion: <가림>
+SerializationVersion: <가림>
+**********************
+PS> git log -1 --oneline
+
+PS> 시각(KST): 2026-12-09 15:23:30
+PS> & scratchpad\logout.ps1   # 토큰은 .env.tokens.local에서 읽고 출력하지 않음
+=== 1. 전역 로그아웃: POST /auth/v1/logout?scope=global (Authorization: 각 계정 접근 토큰)
+S1 (f63f0b3b-d84b-4d64-9acc-107e2c78ca25): 204 (본문 1자)
+S2 (934da6ca-c08f-4703-a3e7-6b624591a8f4): 204 (본문 1자)
+P1 (726348e4-1364-44f2-9319-3698003b2388): 204 (본문 1자)
+P2 (17dd0037-c4d7-4619-b516-3939f1f84449): 204 (본문 1자)
+NR (1b3de737-2680-40d2-bc64-bd4d74fad6a3): 204 (본문 1자)
+=== 2. 로그아웃 뒤 refresh 토큰으로 새 세션 받기: POST /auth/v1/token?grant_type=refresh_token (기대: 400 대)
+S1: 400 error_code=refresh_token_not_found msg=Invalid Refresh Token: Refresh Token Not Found
+S2: 400 error_code=refresh_token_not_found msg=Invalid Refresh Token: Refresh Token Not Found
+P1: 400 error_code=refresh_token_not_found msg=Invalid Refresh Token: Refresh Token Not Found
+P2: 400 error_code=refresh_token_not_found msg=Invalid Refresh Token: Refresh Token Not Found
+NR: 400 error_code=refresh_token_not_found msg=Invalid Refresh Token: Refresh Token Not Found
+=== 3. 로그아웃 뒤 접근 토큰으로 사용자 조회: GET /auth/v1/user (기대: 세션 없음 오류)
+S1: 403 error_code=session_not_found msg=Session from session_id claim in JWT does not exist
+S2: 403 error_code=session_not_found msg=Session from session_id claim in JWT does not exist
+P1: 403 error_code=session_not_found msg=Session from session_id claim in JWT does not exist
+P2: 403 error_code=session_not_found msg=Session from session_id claim in JWT does not exist
+NR: 403 error_code=session_not_found msg=Session from session_id claim in JWT does not exist
+**********************
+Windows PowerShell transcript end
+End time: 20261209152335
+**********************
