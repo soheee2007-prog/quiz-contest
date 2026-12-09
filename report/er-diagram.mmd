@@ -1,0 +1,71 @@
+%% 2026-12-09 15:57 KST
+%% 보고서 3장 ER 다이어그램 원본. 열과 관계는 db/schema.sql(DB에서 내보낸 정의)과 같다.
+erDiagram
+    auth_users ||--|| qz_profiles : "가입하면 1행(T1)"
+    qz_profiles ||--o{ qz_contests : "출제자가 개최"
+    qz_contests ||--|| qz_contest_sources : "자료 1개(T4)"
+    qz_contests ||--o{ qz_questions : "문항 여러 개"
+    qz_contests ||--o{ qz_attempts : "응시 여러 개"
+    qz_profiles ||--o{ qz_attempts : "응시자가 응시"
+    qz_attempts ||--|{ qz_attempt_items : "섞은 순서 5~20행"
+    qz_questions ||--o{ qz_attempt_items : "응시에 나옴"
+    qz_attempt_items ||--o| qz_responses : "답 0~1개"
+
+    auth_users {
+        uuid id PK
+        text email
+    }
+    qz_profiles {
+        uuid user_id PK,FK
+        text display_name
+        text role "setter, player, NULL"
+        timestamptz created_at "추가"
+    }
+    qz_contests {
+        uuid id PK
+        uuid setter_id FK
+        text title
+        timestamptz starts_at
+        timestamptz ends_at
+        timestamptz created_at "추가"
+    }
+    qz_contest_sources {
+        uuid contest_id PK,FK "추가 테이블"
+        text source_text
+        timestamptz updated_at
+    }
+    qz_questions {
+        uuid id PK
+        uuid contest_id FK
+        text body
+        text_array choices "4개"
+        smallint correct_choice "1~4"
+        boolean approved
+        text criterion "추가"
+        text evidence "추가"
+        text evidence_source "추가"
+        text origin "추가: manual, ai"
+        timestamptz created_at "추가"
+    }
+    qz_attempts {
+        uuid id PK
+        uuid contest_id FK
+        uuid player_id FK
+        timestamptz started_at
+        timestamptz submitted_at
+        smallint score "0~20"
+        boolean is_late "추가"
+        integer leave_count "추가"
+        integer elapsed_seconds "추가: 생성 열"
+    }
+    qz_attempt_items {
+        uuid attempt_id PK,FK "추가 테이블"
+        uuid question_id PK,FK
+        smallint position "1~20"
+        smallint_array choice_order "섞은 선택지 순서"
+    }
+    qz_responses {
+        uuid attempt_id PK,FK
+        uuid question_id PK,FK
+        smallint choice "1~4, 섞기 전 번호"
+    }
