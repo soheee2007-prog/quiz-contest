@@ -79,3 +79,78 @@
   ```
 
 - 관련 규칙과 시험: PRD의 `choices`(선택지 4개 배열) 항목, DESIGN 2.1절. 해당하는 TEST-PLAN 항목은 아직 없다.
+
+## 사례 4. 승인 조건 검사가 스페이스만 잘라, 공백류만 든 기준, 근거, 출처와 공백류만 다른 선택지가 승인됨(REST 직접 요청)
+
+- 틀린 곳: `supabase/migrations/20261202230602_qz_triggers.sql` T8의 248, 253, 259, 264, 270~272줄(`btrim(x)`은 스페이스만 자름). 탭, 줄바꿈, 전각 공백(U+3000), 폭 없는 공백(U+200B)은 그대로 남아 빈 칸이 아닌 것으로 본다. 최상급 낱말 검사(243~247줄)도 「가​장」처럼 사이에 폭 없는 공백이 끼면 찾지 못한다. 근거 문장은 길이 하한이 없어 마침표 한 글자도 통과한다.
+- 가. 클로드가 틀렸다는 증거: 커밋 `fd6cc04`(2026-12-02 23:13 KST, T8을 만든 커밋). 이 줄들은 `a433e2f`까지 그대로다.
+- 규칙을 알린 곳: 커밋 `c486932`(2026-12-02 21:38 KST)의 공고 2.5절 3번(최상급 표현의 판단 기준, 자료에서 그대로 따온 근거 문장, 근거의 출처, 서로 다른 선택지 4개)
+- 나. 직접 확인한 증거: `report/evidence/raw/2026-12-09-A32-S1-승인조건.txt`(첫 줄 `a433e2f`), 고치기 전 커밋 `c8ed6dc`. 시험출제자A가 REST `PATCH /rest/v1/qz_questions?id=eq.<Q> {approved:true}`를 보낸 결과, 9건이 승인됐다.
+
+  ```
+  === S1 기준이 탭 하나(가장)
+    REST 승인: 200 [{…"body":"가장 작은 숫자는?",…"approved":true,"criterion":"\t",…}]
+  === S1 근거가 마침표 한 글자
+    REST 승인: 200 [{…"approved":true,"criterion":"","evidence":".",…}]
+  === S1 선택지 탭, 줄바꿈, 전각 공백만 다름
+    REST 승인: 200 [{…"choices":["하나","하나\t","하나\n","하나　"],…"approved":true,…}]
+  (줄임: 기준 줄바꿈, 기준 폭 없는 공백, 「가​장」, 출처 전각 공백, 출처 폭 없는 공백, 선택지 폭 없는 공백)
+  ```
+
+- 다. 고친 증거:
+- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32. 결과 표 `report/evidence/2026-12-09-공격시험-결과.md` F1, 리뷰어 지적 S1
+
+## 사례 5. 서버 2차 검사(`lib/rules.ts`)도 T8과 똑같이 스페이스만 잘라, 화면 경로로도 같은 문항이 승인됨
+
+- 틀린 곳: `lib/rules.ts` 4, 8줄(`btrim`이 스페이스만 자름), 20~27줄(`approvalProblem`). `actions/question.ts` 98~103줄의 JS `trim()`은 탭, 줄바꿈, 전각 공백은 지우지만 폭 없는 공백(U+200B)은 지우지 않는다. 그래서 `setterAction`(`intent=question` 저장 → `intent=approve`)으로도 폭 없는 공백 문항이 승인된다.
+- 가. 클로드가 틀렸다는 증거: 커밋 `e39d351`(2026-12-08 14:39 KST, `lib/rules.ts`와 승인 서버 액션을 만든 커밋). 주석에 「Postgres의 btrim(x)은 스페이스(' ')만 잘라 낸다. 그래서 여기서도 스페이스만 자른다.」라고 T8의 허점을 그대로 옮겼다.
+- 규칙을 알린 곳: 커밋 `c486932`의 공고 2.5절 3번, 공고 2.4절(규칙에서 금지한 요청은 서버나 DB가 막아야 함)
+- 나. 직접 확인한 증거: `report/evidence/raw/2026-12-09-S1화면경로-A33-S2-XSS.txt`(첫 줄 `a433e2f`), 고치기 전 커밋 `c8ed6dc`. 폭 없는 공백 기준, 폭 없는 공백 선택지, 폭 없는 공백 출처, 마침표 근거 4건이 승인됐다. 탭 기준 1건만 JS `trim()` 덕분에 막혔다.
+
+  ```
+  === S1 화면 경로: 기준이 폭 없는 공백(가장 문항)
+    승인(서버 액션): HTTP/1.1 200 redirect= 결과(1:)={"message":null,"notice":"승인했습니다.","version":1}
+    승인 뒤 DB: 200 [{"approved":true,"criterion":"​",…}]
+  (줄임: 나머지 3건도 "승인했습니다.")
+  ```
+
+- 다. 고친 증거:
+- 관련 규칙과 시험: R-2.5-3 a~d, TEST-PLAN A32(서버 액션). 결과 표 F2
+
+## 사례 6. 승인한 문항이 있는 대회의 자료를 바꿀 수 있어, 근거가 자료에 없는 승인 문항이 남음
+
+- 틀린 곳: `supabase/migrations/20261202230602_qz_triggers.sql` T6(152~176줄)은 시작 전이면 자료 수정을 언제나 허용한다. 근거 문장이 자료에 있는지는 T8이 승인하는 순간에만 본다. `actions/question.ts` 166줄 `saveSource`도 승인 문항을 검사하지 않는다.
+- 가. 클로드가 틀렸다는 증거: 커밋 `fd6cc04`(T6), 커밋 `e39d351`(`saveSource`)
+- 규칙을 알린 곳: 커밋 `c486932`의 공고 2.5절 3번(「이 근거 문장이 자료에 없으면 승인할 수 없음」)
+- 나. 직접 확인한 증거: `report/evidence/raw/2026-12-09-S1화면경로-A33-S2-XSS.txt`(첫 줄 `a433e2f`), 고치기 전 커밋 `c8ed6dc`. 시험출제자A가 승인 문항 18개가 있는 「[시험] 공격시험-미래」의 자료를 바꿨다.
+
+  ```
+  === S2 승인 뒤 자료 바꾸기(REST): 승인 문항 근거가 사라지게
+  200 [{"contest_id":"d92b03f6-…","source_text":"전혀 다른 글(S2 시험)",…}]
+    승인 문항 수: 200 [{"id":"fba3d6de-…"}, … 18개]
+  ```
+
+- 다. 고친 증거:
+- 관련 규칙과 시험: R-2.5-3 b, TEST-PLAN A33(승인 뒤 바꾸기). 결과 표 F3, 리뷰어 지적 S2
+
+## 사례 7. 보안 응답 헤더가 없어 다른 사이트가 앱을 iframe에 넣을 수 있음(클릭재킹)
+
+- 틀린 곳: `next.config.ts` 3~7줄. `headers()`가 없어 `X-Frame-Options`, `Content-Security-Policy`(`frame-ancestors`), `X-Content-Type-Options`, `Referrer-Policy`를 보내지 않는다.
+- 가. 클로드가 틀렸다는 증거: 커밋 `87333f4`(2026-12-02 22:32 KST, `next.config.ts`를 만든 커밋), 커밋 `44bd19b`(마지막으로 고친 커밋, 헤더는 넣지 않음)
+- 규칙을 알린 곳: 커밋 `c486932`의 공고 1.1절 채점 방법 ③과 3.1.1항 앱 허점 점검(「웹 앱이 일반적으로 지켜야 할 보안 수칙」). 헤더 이름을 적은 공고 규칙은 없다.
+- 나. 직접 확인한 증거: `report/evidence/raw/2026-12-09-S4-응답헤더.txt`, `report/evidence/raw/2026-12-09-S4-보안헤더.txt`, 고치기 전 커밋 `c8ed6dc`
+
+  ```
+  PS> git log -1 --oneline
+  a433e2f chore: 로컬 미리보기 실행 설정
+  PS> curl.exe -sS -D - -o NUL https://quiz-contest-chi.vercel.app/
+  HTTP/1.1 200 OK
+  (줄임)
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  (줄임)
+  X-Powered-By: Next.js
+  ```
+
+  Playwright MCP로 다른 출처(example.com) 안에 iframe을 넣은 결과는 `{"iframe_그려짐":true,"iframe_안_build_sha":"a433e2f","iframe_안_로그인됨":0,"iframe_안_승인취소단추등":0}`였다. 쿠키가 SameSite=Lax라 iframe 안은 로그아웃 상태였으므로 영향은 낮다.
+- 다. 고친 증거:
+- 관련 규칙과 시험: 공고 3.1.1항(보안 수칙). 결과 표 F4, 리뷰어 지적 S4
