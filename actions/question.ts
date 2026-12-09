@@ -8,7 +8,7 @@ import { refresh } from "next/cache";
 import { getUserId } from "@/lib/auth";
 import { blocked } from "@/lib/result";
 import { draftQuestions } from "@/lib/ai";
-import { approvalProblem } from "@/lib/rules";
+import { approvalProblem, wsTrim } from "@/lib/rules";
 import { createClient } from "@/lib/supabase/server";
 
 export type SetterState = {
@@ -166,6 +166,15 @@ async function handle(intent: string, formData: FormData): Promise<string | { no
 async function saveSource(contestId: string, sourceText: string): Promise<string | null> {
   if (sourceText.length > 20000) return "막힘: 자료는 20000자 이하여야 합니다.";
   const supabase = await createClient();
+  // 승인한 문항의 근거 문장이 새 자료에 모두 그대로 있어야 한다(T6와 같은 검사).
+  const { data: approved } = await supabase
+    .from("qz_questions")
+    .select("evidence")
+    .eq("contest_id", contestId)
+    .eq("approved", true);
+  if (approved?.some((q) => !sourceText.includes(wsTrim(q.evidence)))) {
+    return "막힘: 승인한 문항의 근거 문장이 새 자료에 없습니다. 그 문항의 승인을 취소한 뒤 자료를 고쳐 주세요.";
+  }
   const { data, error } = await supabase
     .from("qz_contest_sources")
     .update({ source_text: sourceText })
